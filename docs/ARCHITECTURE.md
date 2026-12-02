@@ -1,64 +1,64 @@
-# Arquitectura
+# Architecture
 
-## Objetivo
+## Goal
 
-Que un cliente pueda abrir Dynatrace Assist **con la pregunta ya escrita y ejecutada** en su propio
-entorno, sin copiar y pegar, y que quien reparte los prompts pueda hacerlo con una página o un PDF.
+Let a customer open Dynatrace Assist **with the question already written and running** in their own
+environment, without copy and paste, and let whoever hands out the prompts do it with a web page or a PDF.
 
-## Piezas
+## Pieces
 
 ```
 catalog/*.json ──┐
-data/ui.json ────┼─► catalog.py ─► site.py ─► dist/index.html   (página, un solo archivo)
+data/ui.json ────┼─► catalog.py ─► site.py ─► dist/index.html   (page, a single file)
 data/icons.json ─┘                └► pdf.py  ─► dist/pdf/*.pdf   (Chromium)
-                         links.py ◄── usado por pdf.py (Python) y replicado en site.html (JavaScript)
+                         links.py ◄── used by pdf.py (Python) and replicated in site.html (JavaScript)
 ```
 
-- **Fuente única de datos.** Los prompts y los textos de interfaz viven en JSON. Ni la página ni el PDF
-  tienen texto de contenido incrustado en el código.
-- **Un solo HTML.** `site.py` incrusta fuente, logo, imágenes y datos en `templates/site.html`, así que la
-  página se puede enviar como adjunto o alojar en cualquier sitio estático. No hay servidor ni llamadas externas.
-- **Enlaces en el cliente.** El Tenant ID se resuelve en el navegador (`resolveHost` / `buildLink`). Python
-  tiene la misma lógica en `links.py` para los PDF por línea de comandos. Una prueba
-  (`tests/test_js_parity.py`) garantiza que ambas producen exactamente la misma URL.
+- **Single source of data.** Prompts and interface texts live in JSON. Neither the page nor the PDF has
+  content text embedded in the code.
+- **One HTML file.** `site.py` inlines the typeface, logo, images and data into `templates/site.html`, so the
+  page can be sent as an attachment or hosted on any static site. There is no server and there are no external calls.
+- **Links built on the client.** The Tenant ID is resolved in the browser (`resolveHost` / `buildLink`). Python
+  has the same logic in `links.py` for command-line PDFs. A test (`tests/test_js_parity.py`) guarantees both
+  produce exactly the same URL.
 
-## El enlace
+## The link
 
-`https://<host>/ui/intent/dynatrace.davis.copilot/ask-question#<fragmento>`
+`https://<host>/ui/intent/dynatrace.davis.copilot/ask-question#<fragment>`
 
-- `<host>`: el Tenant ID se completa a `<id>.apps.dynatrace.com`; se acepta una URL completa y
-  `*.live.dynatrace.com` se convierte a `*.apps.dynatrace.com`. También `dynatracelabs.com`.
-- `<fragmento>`: `{"prompt":"…","execute":true}` sin espacios, con `encodeURIComponent` y escapando también
-  `! ' ( ) *`.
+- `<host>`: the Tenant ID is completed to `<id>.apps.dynatrace.com`; a full URL is accepted and
+  `*.live.dynatrace.com` is converted to `*.apps.dynatrace.com`. `dynatracelabs.com` hosts are also accepted.
+- `<fragment>`: `{"prompt":"…","execute":true}` without spaces, encoded with `encodeURIComponent` and also
+  escaping `! ' ( ) *`.
 
-## La página
+## The page
 
-`templates/site.html` es HTML + CSS + JavaScript sin dependencias. Estado en la URL (`?lang=`, `?tenant=`,
-`?area=`) y en `localStorage` (idioma, tenant, pestaña, empresa; siempre con `try/catch`). El idioma por
-defecto es español.
+`templates/site.html` is HTML + CSS + JavaScript with no dependencies. State lives in the URL (`?lang=`,
+`?tenant=`, `?area=`) and in `localStorage` (language, tenant, tab, company; always wrapped in `try/catch`).
+The default language is Spanish.
 
-### Descargar PDF desde la página
+### Download PDF from the page
 
-El botón construye un documento imprimible oculto (`#printDoc`) a partir de los mismos datos y llama a
-`window.print()`. Detalles y límites en [PDF.md](PDF.md).
+The button builds a hidden printable document (`#printDoc`) from the same data and calls `window.print()`.
+Details and limits in [PDF.md](PDF.md).
 
-## El PDF por línea de comandos
+## The command-line PDF
 
-`pdf.py` rellena `templates/pdf.html` y lo imprime con Chromium (Playwright). El **CSS del PDF es la única
-fuente** también para el documento imprimible de la página: `site.py` lo toma de `pdf.html`, prefija las
-clases con `pd-` y lo limita a `#printDoc` (función `print_css()`).
+`pdf.py` fills `templates/pdf.html` and prints it with Chromium (Playwright). **The PDF CSS is the single
+source** for the printable document in the page too: `site.py` takes it from `pdf.html`, prefixes the classes
+with `pd-` and scopes it to `#printDoc` (function `print_css()`).
 
-Decisiones de diseño del PDF que conviene conocer:
+PDF design decisions worth knowing:
 
-- Los márgenes superior e inferior **no** se hacen con `@page margin` (Chromium los pinta en blanco en el
-  PDF). Se usa una tabla con `thead`/`tfoot` de altura fija, que se repiten en cada página, y `@page margin: 0`.
-- El texto con degradado (`background-clip: text`) deja líneas finas al convertirlo a PDF; se sustituye por
-  colores sólidos por letra (`spec_text`).
-- Cada sección de prompts tiene `break-inside: avoid` para que no se parta entre páginas.
-- Un fondo `position: fixed` repetido en cada página evita franjas blancas en la última página al imprimir.
+- The top and bottom margins are **not** made with `@page margin` (Chromium paints them white in the PDF). A
+  table with fixed-height `thead`/`tfoot`, repeated on every page, is used instead, with `@page margin: 0`.
+- Gradient text (`background-clip: text`) leaves thin lines when converted to PDF; it is replaced by solid
+  colours per letter (`spec_text`).
+- Every prompt section has `break-inside: avoid` so it does not split across pages.
+- A repeated `position: fixed` background on every page avoids white bands on the last page when printing.
 
-## Marca
+## Brand
 
-La fuente DTFlow y el logo están en `assist_prompts/brand_assets/` (ver `brand.py`), por lo que el repositorio
-es de uso interno. Si se usara otra carpeta sin esos archivos, la salida usa fuentes de sistema y el nombre en
-texto. Los colores siguen la paleta Dynatrace Corporate 2026.
+The DTFlow typeface, the logo and the tab icon are in `assist_prompts/brand_assets/` (see `brand.py`), which is
+why the repository is internal use. If another folder without those files is used, the output falls back to
+system fonts and the name as text. Colours follow the Dynatrace Corporate 2026 palette.

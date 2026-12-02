@@ -1,127 +1,123 @@
 # Assist Christmas Prompts
 
-**Enlaces personalizados que abren Dynatrace Assist con un prompt ya escrito y ejecutado**, más una
-página web y un PDF para repartirlos. Pensado para la campaña de Navidad 2026: ayudar a que un
-cliente deje su entorno en orden antes de irse de vacaciones y, de paso, descubra el modo agéntico de Assist.
+**Personalised links that open Dynatrace Assist with a prompt already written and running**, plus a web page
+and a PDF to hand them out. Built for the Christmas 2026 campaign: help a customer leave their environment in
+order before the holidays and, along the way, discover Assist's agentic mode.
 
-> **Iniciativa personal del equipo de Dynatrace Iberia.** No es un producto de Dynatrace, no tiene soporte
-> oficial y su uso es bajo la responsabilidad de quien lo utiliza. Ver [Avisos](#avisos).
+> **Personal initiative of the Dynatrace Iberia team.** It is not a Dynatrace product, it has no official
+> support, and it is used at the sole responsibility of whoever uses it. See [Notices](#notices).
 >
-> **Repositorio de uso interno.** Incluye la fuente DTFlow, el logo de Dynatrace y capturas de la interfaz
-> para que la página y el PDF se generen con la marca correcta. Compártelo solo con compañeros de
-> Dynatrace; no lo publiques fuera de la compañía.
+> **Internal-use repository.** It includes the DTFlow typeface, the Dynatrace logo and screenshots of the
+> interface so that the page and the PDF are generated with the right branding. Share it only with Dynatrace
+> colleagues; do not publish it outside the company.
 
-*English summary:* a catalog of 44 read-only prompts (ES/EN/PT) for Dynatrace Assist, a single-file
-landing page that turns a tenant ID into one-click deep links, and a PDF generator (also available
-from the page via “Download PDF”). Run `python -m assist_prompts --help`.
+![Top of the page: headline and Tenant ID card](docs/img/pagina-arriba.png)
 
-## Vista previa
+![How to use it and requirements](docs/img/pagina-medio.png)
 
-![Parte superior de la página: titular y tarjeta del Tenant ID](docs/img/pagina-arriba.png)
+![Prompt list with search box and Download PDF button](docs/img/pagina-prompts.png)
 
-![Cómo se usa y requisitos](docs/img/pagina-medio.png)
+More screenshots, including the PDF, in the [usage guide](docs/USAGE.md).
 
-![Lista de prompts con buscador y botón Descargar PDF](docs/img/pagina-prompts.png)
+## What is included
 
-Más capturas, también del PDF, en la [guía de uso](docs/USAGE.md).
-
-## Qué incluye
-
-| Pieza | Qué hace |
+| Piece | What it does |
 |---|---|
-| `catalog/` | Catálogo de **44 prompts** en español, inglés y portugués, agrupados por área (Navidad, SRE, desarrollo, trazas y logs, Kubernetes, infraestructura, cloud, bases de datos, seguridad, experiencia digital y negocio). |
-| Página web | Un único HTML sin dependencias. El usuario escribe su Tenant ID y cada prompt se convierte en un enlace que abre Assist en su entorno. Incluye buscador, filtro por área, copiar prompt y selector ES/EN/PT. |
-| PDF | Documento A4 con la portada, cómo se usa, requisitos y los 44 prompts como botones. Se genera **desde la propia página** (botón «Descargar PDF», vía imprimir a PDF) o **por línea de comandos** (un PDF por cliente, con su nombre). |
+| `catalog/` | A catalog of **44 prompts** in Spanish, English and Portuguese, grouped by area (Christmas, SRE, development, traces and logs, Kubernetes, infrastructure, cloud, databases, security, digital experience and business). |
+| Web page | A single dependency-free HTML file. The user types their Tenant ID and every prompt becomes a link that opens Assist in their environment. It has search, filter by area, copy prompt and an ES/EN/PT selector (Spanish by default). |
+| PDF | An A4 document with a cover page, how to use it, requirements and the 44 prompts as buttons. It is generated **from the page itself** (“Download PDF” button, via print-to-PDF) or **from the command line** (one PDF per customer, named after them). |
 
-## Cómo funciona un enlace
+## How a link works
 
-Assist se abre con la pregunta ya hecha mediante un *intent link* de la app:
+Assist opens with the question already asked through an app *intent link*:
 
+```text
+https://<tenant>.apps.dynatrace.com/ui/intent/dynatrace.davis.copilot/ask-question#<encoded JSON>
 ```
-https://<tenant>.apps.dynatrace.com/ui/intent/dynatrace.davis.copilot/ask-question#<JSON codificado>
-```
 
-El JSON es `{"prompt":"…","execute":true}` codificado como `encodeURIComponent`. El Tenant ID se
-procesa **solo en el navegador** (o en tu máquina, para el PDF): no se envía a ningún servidor.
-Más detalles en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+The JSON is `{"prompt":"…","execute":true}` encoded like `encodeURIComponent`. The Tenant ID is processed
+**only in the browser** (or on your machine, for the PDF); it is never sent to any server.
+More details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Empezar
+## Getting started
 
-Requisitos: Python 3.9+. Para generar PDF por línea de comandos: `pip install -r requirements.txt`
-y `python -m playwright install chromium`.
+Requirements: Python 3.9+. To generate PDFs from the command line: `pip install -r requirements.txt` and
+`python -m playwright install chromium`.
 
 ```bash
-python -m assist_prompts check                        # valida el catálogo
-python -m assist_prompts site                         # genera dist/index.html
+python -m assist_prompts check                        # validate the catalog
+python -m assist_prompts site                         # build dist/index.html
 python -m assist_prompts pdf --tenant abc12345        # dist/pdf/Assist_Christmas_abc12345.pdf
-python -m assist_prompts pdf --tenant abc12345 --customer "Mi Cliente" --lang all
-python -m assist_prompts pdf --tenants-file tenants.txt   # un PDF por cliente
+python -m assist_prompts pdf --tenant abc12345 --customer "My Customer" --lang all
+python -m assist_prompts pdf --tenants-file tenants.txt   # one PDF per customer
 ```
 
-`tenants.txt` lleva un tenant por línea, `id` o `id, Nombre del cliente` (copia `tenants.example.txt`;
-el fichero real está en `.gitignore` para no publicar listas de clientes).
+`tenants.txt` holds one tenant per line, `id` or `id, Customer name` (copy `tenants.example.txt`; the real
+file is in `.gitignore` so customer lists are never published).
 
-Nombre de los PDF: `Assist_Christmas_<Cliente>_<Tenant>.pdf` (`_EN` / `_PT` en esos idiomas).
+PDF file names: `Assist_Christmas_<Customer>_<Tenant>.pdf` (`_EN` / `_PT` for those languages).
 
-### Recursos de marca (fuente y logo)
+### Brand assets (typeface and logo)
 
-La fuente **DTFlow** y el logo de Dynatrace están en `assist_prompts/brand_assets/`, así que la página y el
-PDF salen con la marca correcta nada más clonar el repositorio. Son material de marca de Dynatrace: por eso
-el repositorio es de **uso interno**. Para usar otros recursos, apunta `DT_BRAND_ASSETS` a una carpeta con la
-misma estructura (`fonts/DTFlow-*.otf` e `images/dt-logo-white-horizontal.svg`). Si faltan, se genera con una
-tipografía de sistema y el nombre «dynatrace» en texto, y se avisa.
+The **DTFlow** typeface and the Dynatrace logo are in `assist_prompts/brand_assets/`, so the page and the PDF
+come out with the right branding as soon as you clone the repository. They are Dynatrace brand material, which
+is why the repository is **internal use only**. To use other assets, point `DT_BRAND_ASSETS` to a folder with
+the same structure (`fonts/DTFlow-*.otf`, `images/dt-logo-white-horizontal.svg`, `images/dt-favicon.svg` and
+`images/dt-favicon-64.png`). If they are missing, the output falls back to a system typeface and the word
+“dynatrace” as text, and a warning is printed.
 
-Las capturas de `assist_prompts/assets/` (menú de Assist e icono) proceden de la interfaz de Dynatrace.
+The screenshots in `assist_prompts/assets/` (Assist menu and icon) come from the Dynatrace interface.
 
-## Estructura
+## Structure
 
-```
-catalog/            prompts.json (44 prompts × 3 idiomas) y areas.json (orden de presentación)
+```text
+catalog/            prompts.json (44 prompts × 3 languages) and areas.json (display order)
 assist_prompts/
-  links.py          resolve_host() y build_link(): el enlace de Assist (misma lógica que la página)
-  catalog.py        carga y validación del catálogo
-  site.py           genera la página (un HTML)
-  pdf.py            genera los PDF con Chromium (Playwright)
-  brand.py          carga la fuente y el logo de marca
-  illustrations.py  árbol de Navidad en SVG
-  templates/        site.html (página) y pdf.html (PDF)
-  data/             ui.json (textos ES/EN/PT) e icons.json
-  assets/           capturas de Assist usadas en la página
-  brand_assets/     fuente DTFlow y logo de Dynatrace (uso interno)
-docs/               arquitectura, diseño de prompts, edición del catálogo y PDF
-tests/              pruebas (enlaces, catálogo y paridad JavaScript/Python)
+  links.py          resolve_host() and build_link(): the Assist link (same logic as the page)
+  catalog.py        catalog loading and validation
+  site.py           builds the page (one HTML file)
+  pdf.py            builds the PDFs with Chromium (Playwright)
+  brand.py          loads the brand typeface, logo and tab icon
+  illustrations.py  Christmas tree as SVG
+  templates/        site.html (page) and pdf.html (PDF)
+  data/             ui.json (ES/EN/PT interface texts) and icons.json
+  assets/           Assist screenshots used in the page
+  brand_assets/     DTFlow typeface, Dynatrace logo and tab icon (internal use)
+docs/               usage guide, architecture, catalog editing, prompt design and PDF
+tests/              tests (links, catalog and JavaScript/Python parity)
 ```
 
-## Pruebas
+## Tests
 
 ```bash
 python -m unittest discover -s tests -t .
 ```
 
-Incluye una prueba que carga la página en Chromium y comprueba que los enlaces generados en JavaScript
-son idénticos a los de Python para los 44 prompts en los tres idiomas (se omite si no hay Playwright).
+One test loads the page in Chromium and checks that the links built in JavaScript are identical to the Python
+ones for the 44 prompts in the three languages (it is skipped if Playwright is not installed).
 
-## Documentación
+## Documentation
 
-- [docs/USAGE.md](docs/USAGE.md): guía de uso paso a paso, con capturas de la página y del PDF.
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): cómo está construido y por qué.
-- [docs/CATALOG.md](docs/CATALOG.md): cómo añadir o editar prompts, áreas y textos.
-- [docs/PROMPT_DESIGN.md](docs/PROMPT_DESIGN.md): reglas de diseño de los prompts y lo que se aprendió al probarlos.
-- [docs/PDF.md](docs/PDF.md): las dos formas de generar el PDF y sus limitaciones.
+- [docs/USAGE.md](docs/USAGE.md): step-by-step usage guide with screenshots of the page and the PDF.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how it is built and why.
+- [docs/CATALOG.md](docs/CATALOG.md): how to add or edit prompts, areas and texts.
+- [docs/PROMPT_DESIGN.md](docs/PROMPT_DESIGN.md): prompt design rules and what was learned by testing them.
+- [docs/PDF.md](docs/PDF.md): the two ways to generate the PDF and their limitations.
 
-## Avisos
+## Notices
 
-- **Iniciativa personal, sin soporte.** Proyecto del equipo de Dynatrace Iberia; no es un producto de
-  Dynatrace ni cuenta con soporte oficial.
-- **Verifica las respuestas.** Assist es un sistema de IA y puede equivocarse o no tener datos suficientes.
-- **Datos y permisos.** Los prompts se ejecutan en el tenant del usuario, con sus permisos, y son de solo
-  lectura. Algunas respuestas pueden mostrar información sensible (por ejemplo, credenciales en logs o
-  recursos expuestos): conviene revisarlas antes de compartir pantalla.
-- **Coste.** Cada ejecución puede consumir consultas DQL y unidades de IA de la suscripción, con un coste mínimo.
-- *Dynatrace* es una marca de Dynatrace, Inc., usada aquí solo como referencia. Se ofrece «tal cual», sin garantías.
+- **Personal initiative, no support.** A project of the Dynatrace Iberia team; it is not a Dynatrace product and
+  has no official support.
+- **Verify the answers.** Assist is an AI system and can be wrong or lack enough data.
+- **Data and permissions.** Prompts run in the user's tenant, with their permissions, and are read-only. Some
+  answers may show sensitive information (for example, credentials in logs or exposed resources): review them
+  before sharing your screen.
+- **Cost.** Each run may consume DQL queries and AI units from the subscription, at a minimal cost.
+- *Dynatrace* is a trademark of Dynatrace, Inc., used here for reference only. Provided “as is”, without
+  warranties of any kind.
 
-## Licencia
+## License
 
-Todos los derechos reservados, **solo para uso interno de Dynatrace** (ver [LICENSE](LICENSE)). El repositorio
-incluye la fuente DTFlow, el logo y capturas de productos de Dynatrace, por lo que no debe publicarse fuera de la compañía.
-El texto de la licencia es un borrador del equipo, pendiente de revisión por Legal.
+All rights reserved, **for internal Dynatrace use only** (see [LICENSE](LICENSE)). The repository includes the
+DTFlow typeface, the logo and screenshots of Dynatrace products, so it must not be published outside the
+company. The license text is a draft by the team, pending Legal review.

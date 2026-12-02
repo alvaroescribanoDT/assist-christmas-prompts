@@ -1,48 +1,48 @@
-# PDF con enlaces
+# PDF with links
 
-Cada PDF contiene: portada con el tenant (y el cliente, si se indica), cómo se usa en cuatro pasos,
-requisitos (incluido activar el modo agéntico), un índice por áreas con enlaces internos, los 44 prompts como
-botones «Abrir en Dynatrace», y los avisos finales. Al pulsar un botón se abre Assist en el tenant con la
-pregunta ya escrita y ejecutada.
+Each PDF contains: a cover page with the tenant (and the customer, if given), how to use it in four steps,
+requirements (including turning on agentic mode), an index by area with internal links, the 44 prompts as
+“Open in Dynatrace” buttons, and the closing notices. Clicking a button opens Assist in the tenant with the
+question already written and running.
 
-## Dos formas de generarlo
+## Two ways to generate it
 
-| | Desde la página («Descargar PDF») | Línea de comandos |
+| | From the page (“Download PDF”) | Command line |
 |---|---|---|
-| Quién lo usa | El propio usuario, tras escribir su tenant | Quien reparte los PDF a los clientes |
-| Cómo | Imprimir a PDF del navegador | Chromium con Playwright |
-| Número de página | No | Sí («Página x de y») |
-| Nombre del archivo | Lo propone el navegador: `Assist_Christmas_<Empresa>_<Tenant>` | Lo fija el script |
-| Instalación | Ninguna | Playwright + Chromium |
-| Varios clientes de golpe | No | Sí (`--tenants-file`) |
+| Who uses it | The user themselves, after typing their tenant | Whoever hands out PDFs to customers |
+| How | Browser print-to-PDF | Chromium through Playwright |
+| Page number | No | Yes (“Page x of y”) |
+| File name | Suggested by the browser: `Assist_Christmas_<Company>_<Tenant>` | Fixed by the script |
+| Installation | None | Playwright + Chromium |
+| Many customers at once | No | Yes (`--tenants-file`) |
 
-El contenido y el aspecto son los mismos: comparten plantilla de estilos.
+Content and look are the same: they share the style sheet.
 
-### Desde la página
+### From the page
 
-1. Escribe el Tenant ID (los botones están desactivados hasta que sea válido).
-2. Opcional: escribe el nombre de tu empresa; aparece en la portada y en el nombre del archivo.
-3. Pulsa **Descargar PDF con mis enlaces** (en la tarjeta del tenant o junto al buscador).
-4. En el diálogo de impresión elige **Guardar como PDF** y activa **Gráficos de fondo**.
+1. Type the Tenant ID (the buttons are disabled until it is valid).
+2. Optional: type your company name; it appears on the cover and in the file name.
+3. Click **Download PDF with my links** (in the tenant card or next to the search box).
+4. In the print dialog choose **Save as PDF** and turn on **Background graphics**.
 
-El PDF sale en el idioma que tenga seleccionado la página.
+The PDF comes out in the language currently selected in the page.
 
-### Por línea de comandos
+### From the command line
 
 ```bash
-python -m assist_prompts pdf --tenant abc12345 --customer "Mi Cliente" --lang all
+python -m assist_prompts pdf --tenant abc12345 --customer "My Customer" --lang all
 python -m assist_prompts pdf --tenants-file tenants.txt --lang es
 ```
 
-Salida en `dist/pdf/` (se cambia con `--out`). Con `--keep-html` se conserva el HTML intermedio.
+Output goes to `dist/pdf/` (change it with `--out`). `--keep-html` keeps the intermediate HTML.
 
-## Limitaciones conocidas
+## Known limitations
 
-- **Imprimir desde el navegador depende del navegador.** Se ha comprobado con Chromium automatizado y en
-  Chrome; no se ha probado a fondo en Safari y Firefox. Si «Gráficos de fondo» está desactivado, el fondo
-  oscuro sale en blanco. El número de página no está disponible en esta vía.
-- **Algunos visores de PDF o clientes de correo recortan las URL muy largas** de los botones. Antes de enviar
-  un PDF a un cliente, genera uno con un tenant real y comprueba un enlace con un click.
-- **El enlace requiere sesión.** Si el usuario no ha iniciado sesión en Dynatrace, se le pedirá y tendrá que
-  volver a pulsar.
-- **El PDF lleva el tenant dentro**: hay que generar uno por entorno.
+- **Printing from the browser depends on the browser.** It has been checked with automated Chromium and in
+  Chrome; it has not been tested thoroughly in Safari and Firefox. If “Background graphics” is off, the dark
+  background comes out white. The page number is not available this way.
+- **Some PDF viewers or mail clients truncate the very long button URLs.** Before sending a PDF to a customer,
+  generate one with a real tenant and check a link with one click.
+- **The link requires a session.** If the user has not signed in to Dynatrace, they will be asked to and will
+  have to click again.
+- **The PDF carries the tenant inside**: generate one per environment.

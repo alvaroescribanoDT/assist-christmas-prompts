@@ -1,4 +1,4 @@
-"""Ilustración SVG del árbol de Navidad de la portada (paleta Dynatrace). Sin dependencias."""
+"""SVG illustration of the Christmas tree on the cover (Dynatrace palette). No dependencies."""
 orn = [(200,120,"#C93FDB"),(160,190,"#3BACF0"),(240,200,"#49C2B3"),(120,270,"#5E28E5"),(210,268,"#C93FDB"),(285,285,"#3BACF0"),(90,320,"#49C2B3"),(170,325,"#1966FF"),(250,330,"#8D1CDC"),(310,320,"#49C2B3")]
 orn_svg = "".join(f'<g class="bulb" style="animation:tw {2+i%3*.6:.1f}s ease-in-out infinite {i*.3:.1f}s"><circle cx="{x}" cy="{y}" r="13" fill="{c}" opacity=".22"/><circle cx="{x}" cy="{y}" r="7" fill="{c}"/></g>' for i,(x,y,c) in enumerate(orn))
 tree = f'''<svg viewBox="0 0 400 420" role="img" aria-hidden="true"><defs>

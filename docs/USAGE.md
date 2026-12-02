@@ -1,68 +1,68 @@
-# Guía de uso
+# Usage guide
 
-Qué ve y qué hace una persona que recibe la página o el PDF. Las capturas usan el tenant de ejemplo
-`abc12345`.
+What a person who receives the page or the PDF sees and does. The screenshots use the example tenant
+`abc12345`, and the page is shown in Spanish, its default language (English and Portuguese are one click away).
 
-## 1. Escribir el Tenant ID
+## 1. Type the Tenant ID
 
-![Parte superior de la página](img/pagina-arriba.png)
+![Top of the page](img/pagina-arriba.png)
 
-En la tarjeta **Tu Tenant ID** se escribe la parte inicial de la URL del entorno (`abc12345` si la URL es
-`abc12345.apps.dynatrace.com`). También se puede pegar la URL completa. Debajo aparece el host al que se
-abrirán los enlaces. El mismo campo está, en pequeño, en la barra superior.
+In the **Tu Tenant ID** (Your Tenant ID) card, type the first part of the environment URL (`abc12345` if the URL
+is `abc12345.apps.dynatrace.com`). A full URL can also be pasted. Below it, the host the links will open is
+shown. The same field is also in the top bar, in small.
 
-Opcionalmente se escribe el **nombre de la empresa**: aparece en el PDF y en el nombre del archivo.
+Optionally, type the **company name**: it appears in the PDF and in the file name.
 
-El botón **Ver los prompts de Navidad** baja a la lista. El Tenant ID solo se guarda en el navegador de quien lo
-escribe.
+The **Ver los prompts de Navidad** (See the Christmas prompts) button scrolls down to the list. The Tenant ID
+is only stored in the browser of whoever types it.
 
-## 2. Cómo se usa y requisitos
+## 2. How to use it and requirements
 
-![Cómo se usa y requisitos](img/pagina-medio.png)
+![How to use it and requirements](img/pagina-medio.png)
 
-Cuatro pasos: escribir el tenant, elegir un prompt, dejar que Assist se abra y trabaje, y continuar la
-conversación hasta validar y mejorar el entorno.
+Four steps: type the tenant, pick a prompt, let Assist open and work, and keep the conversation going until the
+environment is validated and improved.
 
-Antes de lanzar un prompt hay que comprobar que **Assist está en modo agéntico** (la captura marca el
-interruptor), que el usuario tiene permisos de lectura y que las fuentes de datos que necesita el prompt están
-activadas. Si falta algún módulo, Assist lo dice con claridad y no inventa la respuesta.
+Before launching a prompt, check that **Assist is in agentic mode** (the screenshot highlights the switch),
+that the user has read permissions, and that the data sources the prompt needs are turned on. If a module is
+missing, Assist says so clearly and does not make up the answer.
 
-## 3. Elegir un prompt
+## 3. Pick a prompt
 
-![Lista de prompts](img/pagina-prompts.png)
+![Prompt list](img/pagina-prompts.png)
 
-- Por defecto se ven **todos**, agrupados por área y con los de Navidad primero.
-- El buscador (atajo `/`) filtra por título, texto, etiquetas y área.
-- Las pestañas muestran una sola área.
-- **Abrir en Dynatrace** abre Assist en el tenant con la pregunta ya escrita y ejecutada.
-  Si no hay sesión iniciada, Dynatrace la pedirá y habrá que volver a pulsar.
-- **Copiar prompt** copia el texto por si se prefiere pegarlo a mano.
+- By default **all** prompts are shown, grouped by area with the Christmas ones first.
+- The search box (shortcut `/`) filters by title, text, tags and area.
+- The tabs show a single area.
+- **Abrir en Dynatrace** (Open in Dynatrace) opens Assist in the tenant with the question already written and
+  running. If there is no active session, Dynatrace will ask for it and you will have to click again.
+- **Copiar prompt** (Copy prompt) copies the text in case you prefer to paste it by hand.
 
-## 4. Descargar el PDF
+## 4. Download the PDF
 
-El botón **Descargar PDF** (en la tarjeta del tenant y junto al buscador) genera un documento con todos los
-prompts como botones, ya personalizados para el tenant. En el diálogo de impresión hay que elegir
-**Guardar como PDF** y activar **Gráficos de fondo**. Más detalles en [PDF.md](PDF.md).
+The **Descargar PDF** (Download PDF) button (in the tenant card and next to the search box) generates a
+document with all the prompts as buttons, already personalised for the tenant. In the print dialog choose
+**Save as PDF** and turn on **Background graphics**. More details in [PDF.md](PDF.md).
 
-Con la línea de comandos se obtiene el mismo documento, con número de página y un archivo por cliente
-(`python -m assist_prompts pdf --tenant abc12345 --customer "Mi empresa"`).
+From the command line you get the same document, with page numbers and one file per customer
+(`python -m assist_prompts pdf --tenant abc12345 --customer "My Company"`).
 
-### Portada
+### Cover
 
-![Portada del PDF](img/pdf-portada.png)
+![PDF cover](img/pdf-portada.png)
 
-La portada muestra el entorno (y la empresa, si se indicó) para el que están preparados los enlaces.
+The cover shows the environment (and the company, if given) the links are prepared for.
 
-### Cómo se usa, requisitos e índice
+### How to use it, requirements and index
 
-![Segunda página del PDF](img/pdf-como-se-usa.png)
+![Second page of the PDF](img/pdf-como-se-usa.png)
 
-El paso 1 explica que los enlaces ya están preparados para el tenant. El índice por áreas lleva enlaces
-internos a cada sección.
+Step 1 explains that the links are already prepared for the tenant. The index by area has internal links to each
+section.
 
 ### Prompts
 
-![Prompts en el PDF](img/pdf-prompts.png)
+![Prompts in the PDF](img/pdf-prompts.png)
 
-Cada prompt es una fila con su título y el botón **Abrir en Dynatrace**. Cada sección empieza y termina en la
-misma página.
+Each prompt is a row with its title and the **Abrir en Dynatrace** button. Every section starts and ends on the
+same page.

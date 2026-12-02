@@ -1,63 +1,64 @@
-# Diseño de los prompts
+# Prompt design
 
-El catálogo se probó en **tres entornos de Dynatrace** (un entorno de demostración y dos de clientes reales,
-con distinta cobertura de módulos) y se iteró durante cinco versiones. Este documento resume las reglas que
-salieron de esas pruebas; no incluye datos de ningún cliente.
+The catalog was tested in **three Dynatrace environments** (a demo environment and two real customer
+environments, with different module coverage) and iterated over five versions. This document summarises the
+rules that came out of those tests; it contains no customer data. Example phrases are quoted in Spanish, the
+language the prompts are written in.
 
-## Reglas
+## Rules
 
-1. **Una dimensión por prompt.** Los prompts con una sola pregunta salen mejor que los que mezclan varias
-   (por ejemplo, navegador + dispositivo + país se dividió en dos prompts).
-2. **Medidas directas, no derivadas.** Mejor «uso medio y pico» que «margen por réplica» o «días hasta
-   agotarse»: las magnitudes calculadas fallan si falta alguna métrica base.
-3. **Fija la unidad y la base de comparación en el propio prompt** («en milisegundos», «porcentaje sobre lo
-   solicitado»). Sin ello aparecen errores de unidad de hasta 1.000×.
-4. **Separa evidencia de hipótesis** con una estructura («Observado: … / Hipótesis: …»). Pedir «no especules»
-   no funciona; pedir la estructura sí.
-5. **Permite «menos de 5».** «Si hay menos de 5 casos reales, devuelve solo esos» evita rellenar el top 5.
-6. **Mantén «si no hay X, dilo explícitamente».** Es lo más eficaz para módulos ausentes: ningún prompt
-   inventó una respuesta cuando faltaba el módulo.
-7. **No concluyas «sin datos» tras mirar una sola fuente.** Pide comprobar al menos dos (por ejemplo, el
-   campo del problema y RUM).
-8. **Ventanas con números, no con fechas** («últimos 14 días frente a los 30 anteriores»), para que el
-   prompt siga siendo válido en cualquier momento.
-9. **Pide recuento y fuente** cuando la cifra se vaya a citar, para detectar incoherencias entre prompts.
-10. **Fija el criterio de orden** cuando pueda faltar la métrica principal («si no hay usuarios afectados,
-    ordena por duración y número de entidades»); si no, el top cambia entre ejecuciones.
-11. **Excluye el ruido propio de la plataforma** (por ejemplo, los servicios sintéticos de Dynatrace) en los
-    rankings de servicios.
-12. **Solo lectura y ≤ 300 caracteres**, en los tres idiomas (`python -m assist_prompts check` lo comprueba).
-    Los prompts consultan y analizan; nunca piden cambios en el entorno.
+1. **One dimension per prompt.** Single-question prompts work better than ones that mix several (for example,
+   browser + device + country was split into two prompts).
+2. **Direct measures, not derived ones.** Prefer “average and peak usage” over “margin per replica” or “days
+   until exhausted”: calculated quantities fail when a base metric is missing.
+3. **Fix the unit and the comparison base in the prompt itself** (“in milliseconds”, “percentage of what was
+   requested”). Without it, unit errors of up to 1,000× appear.
+4. **Separate evidence from hypothesis** with a structure (“Observado: … / Hipótesis: …”). Asking “do not
+   speculate” does not work; asking for the structure does.
+5. **Allow “fewer than 5”.** “Si hay menos de 5 casos reales, devuelve solo esos” avoids padding the top 5.
+6. **Keep “if there is no X, say so explicitly”.** It is the most effective rule for missing modules: no prompt
+   made up an answer when the module was absent.
+7. **Do not conclude “no data” after looking at a single source.** Ask to check at least two (for example, the
+   problem field and RUM).
+8. **Windows with numbers, not dates** (“last 14 days versus the previous 30”), so the prompt stays valid at
+   any time.
+9. **Ask for count and source** when the figure is going to be quoted, to detect inconsistencies between
+   prompts.
+10. **Fix the sort criterion** when the main metric may be missing (“if there are no affected users, sort by
+    duration and number of entities”); otherwise the top changes between runs.
+11. **Exclude the platform's own noise** (for example, Dynatrace synthetic services) from service rankings.
+12. **Read-only and ≤ 300 characters**, in all three languages (`python -m assist_prompts check` enforces
+    it). Prompts query and analyse; they never ask for changes in the environment.
 
-## Modos de fallo observados
+## Observed failure modes
 
-| Modo | Causa en el prompt | Mitigación |
+| Mode | Cause in the prompt | Mitigation |
 |---|---|---|
-| Unidades incorrectas | Se piden tiempos o magnitudes sin fijar unidad | Regla 3 |
-| Magnitud derivada inexistente o inflada | Se pide una cifra calculada en vez de una medida | Regla 2 |
-| Varias dimensiones en una respuesta | Prompt demasiado ancho | Regla 1 |
-| Top 5 rellenado sin casos reales | No se permite «menos de 5» | Regla 5 |
-| Causa raíz especulada | «Basa la causa solo en datos observados» no basta | Regla 4 |
-| Falso «sin datos» | Se mira un solo campo | Regla 7 |
-| Cifras distintas para lo mismo | Fuentes y ventanas distintas | Regla 9 |
-| Ventanas mal definidas | Fechas de calendario ambiguas | Regla 8 |
-| Orden distinto entre ejecuciones | Criterio de orden no fijado | Regla 10 |
-| Respuestas cortadas | Respuestas muy largas | Prompts acotados |
+| Wrong units | Times or magnitudes requested without fixing the unit | Rule 3 |
+| Non-existent or inflated derived quantity | A calculated figure is requested instead of a measure | Rule 2 |
+| Several dimensions in one answer | Prompt too broad | Rule 1 |
+| Top 5 padded without real cases | “Fewer than 5” not allowed | Rule 5 |
+| Speculated root cause | “Base the cause only on observed data” is not enough | Rule 4 |
+| False “no data” | Only one field is checked | Rule 7 |
+| Different figures for the same thing | Different sources and windows | Rule 9 |
+| Badly defined windows | Ambiguous calendar dates | Rule 8 |
+| Different order between runs | Sort criterion not fixed | Rule 10 |
+| Truncated answers | Very long answers | Bounded prompts |
 
-El modelo no es determinista: los datos suelen ser estables, pero el orden o la selección pueden variar
-entre ejecuciones si el prompt no los fija.
+The model is not deterministic: the data is usually stable, but the order or the selection can vary between
+runs if the prompt does not fix them.
 
-## Resultado de las pruebas (versión 5 del catálogo)
+## Test results (catalog version 5)
 
-En el entorno de mayor cobertura (nube, Kubernetes, vulnerabilidades; sin RUM, SLOs ni bases de datos
-instrumentadas), de 44 prompts: **32 correctos, 3 con matices, 9 sin datos bien declarados** (módulo
-ausente, indicado con claridad por Assist) y ninguno fallido ni bloqueado.
+In the broadest-coverage environment (cloud, Kubernetes, vulnerabilities; no RUM, SLOs or instrumented
+databases), out of 44 prompts: **32 correct, 3 with caveats, 9 with no data properly declared** (module absent,
+clearly stated by Assist) and none failed or blocked.
 
-Quedan sin validar de extremo a extremo los prompts que dependen de RUM y de bases de datos instrumentadas.
+Prompts that depend on RUM and on instrumented databases remain unvalidated end to end.
 
-## Información sensible
+## Sensitive information
 
-Algunos prompts pueden devolver datos sensibles del propio entorno (recursos expuestos a internet, patrones
-de error en logs que incluyan credenciales). Se mantienen en el catálogo por su valor, marcados con
-`sensitive: true`, y el pie de la página y del PDF avisa de que hay que revisar las respuestas antes de
-compartir pantalla.
+Some prompts may return sensitive data from the environment itself (resources exposed to the internet, error
+patterns in logs that include credentials). They are kept in the catalog for their value, marked with
+`sensitive: true`, and the footer of the page and of the PDF warns to review the answers before sharing your
+screen.

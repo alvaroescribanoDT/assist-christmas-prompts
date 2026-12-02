@@ -1,6 +1,6 @@
-"""Comprueba que los enlaces del PDF (Python) son idénticos a los de la página (JavaScript).
+"""Checks that the PDF links (Python) are identical to the page links (JavaScript).
 
-Necesita Playwright y Chromium; si no están instalados, la prueba se omite.
+It needs Playwright and Chromium; if they are not installed, the test is skipped.
 """
 import tempfile
 import unittest
@@ -15,9 +15,9 @@ except ImportError:  # pragma: no cover
     sync_playwright = None
 
 
-@unittest.skipIf(sync_playwright is None, "playwright no está instalado")
+@unittest.skipIf(sync_playwright is None, "playwright is not installed")
 class JsParity(unittest.TestCase):
-    def test_enlaces_identicos(self):
+    def test_identical_links(self):
         host = "abc12345.apps.dynatrace.com"
         d = catalog.load()
         with tempfile.TemporaryDirectory() as tmp:

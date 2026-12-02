@@ -1,2 +1,2 @@
-"""Enlaces personalizados que abren Dynatrace Assist con un prompt ya ejecutado."""
+"""Personalised links that open Dynatrace Assist with a prompt already running."""
 __version__ = "1.0.0"

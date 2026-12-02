@@ -1,8 +1,11 @@
-# Editar el catálogo
+# Editing the catalog
+
+The prompts are written in **Spanish** (the source language) and translated to English and Portuguese. The
+translations have not been reviewed by native speakers.
 
 ## `catalog/prompts.json`
 
-Una lista con un objeto por prompt:
+A list with one object per prompt:
 
 ```json
 {
@@ -17,44 +20,43 @@ Una lista con un objeto por prompt:
 }
 ```
 
-| Campo | Significado |
+| Field | Meaning |
 |---|---|
-| `id` | Identificador estable (`sre-01`, `k8s-02`, `nav-03`…). No se muestra al usuario. |
-| `area` | Área a la que pertenece (debe existir en `areas.json`). |
-| `tags` | Fuentes de datos que usa el prompt (`problems`, `traces`, `logs`, `k8s`, `hosts`, `rum`, `synth`, `slo`, `svc`, `vuln`, `rap`, `dbm`, `net`, `cloud`, `deploy`). Se usan en el buscador. Sus etiquetas visibles están en `ui.json` → `tags`. |
-| `sensitive` | `true` si la respuesta puede mostrar información sensible del cliente. Es un dato de catálogo; la página ya no muestra una etiqueta, y el aviso general está en el pie. |
-| `requires` | Qué necesita el prompt en el entorno (informativo). |
-| `title` | Título descriptivo: se lee como un resumen del caso de uso. |
-| `prompt` | Texto que se envía a Assist. |
+| `id` | Stable identifier (`sre-01`, `k8s-02`, `nav-03`…). It is not shown to the user. |
+| `area` | Area the prompt belongs to (must exist in `areas.json`). |
+| `tags` | Data sources the prompt uses (`problems`, `traces`, `logs`, `k8s`, `hosts`, `rum`, `synth`, `slo`, `svc`, `vuln`, `rap`, `dbm`, `net`, `cloud`, `deploy`). Used by the search box. Their visible labels are in `ui.json` → `tags`. |
+| `sensitive` | `true` if the answer may show sensitive information from the customer. It is catalog data; the page no longer shows a tag and the general notice is in the footer. |
+| `requires` | What the prompt needs in the environment (informational). |
+| `title` | Descriptive title: it reads as a summary of the use case. |
+| `prompt` | The text sent to Assist. At most 300 characters, in every language. |
 
-Después de editar:
+After editing:
 
 ```bash
-python -m assist_prompts check          # ids, idiomas, longitud
-python -m assist_prompts site           # regenera la página
+python -m assist_prompts check          # ids, languages, length
+python -m assist_prompts site           # rebuild the page
 python -m unittest discover -s tests -t .
 ```
 
 ## `catalog/areas.json`
 
-Orden de presentación. Cada área tiene `id`, `icon` (nombre de un icono de `data/icons.json`) e `ids` con los
-prompts en el orden en que se muestran. **Cada prompt debe aparecer en una sola área**; `check` lo verifica.
-Navidad (`xmas`) va siempre la primera.
+Display order. Each area has an `id`, an `icon` (the name of an icon in `data/icons.json`) and `ids` with the
+prompts in the order they are shown. **Every prompt must appear in exactly one area**; `check` verifies it.
+Christmas (`xmas`) is always first.
 
-## Textos de interfaz: `assist_prompts/data/ui.json`
+## Interface texts: `assist_prompts/data/ui.json`
 
-Un objeto por idioma (`es`, `en`, `pt`) con las mismas claves. Contiene los textos de la página y del PDF:
+One object per language (`es`, `en`, `pt`) with the same keys. It holds the texts of the page and of the PDF:
 
-- `area_title`, `tab_title`, `area_desc`, `xmas_desc`: nombres y descripciones de las áreas.
-- `acts`, `steps`, `reqs`: historia, pasos y requisitos.
-- `f_*`, `f1_*`…`f4_*`: avisos del pie.
-- `pd_*`: textos propios del PDF (`pd_s1t/pd_s1d/pd_s1c` es el paso 1, con `{c}` y `{n}` como huecos).
+- `area_title`, `tab_title`, `area_desc`, `xmas_desc`: area names and descriptions.
+- `acts`, `steps`, `reqs`: story, steps and requirements.
+- `f_*`, `f1_*`…`f4_*`: footer notices.
+- `pd_*`: PDF-specific texts (`pd_s1t/pd_s1d/pd_s1c` is step 1, with `{c}` and `{n}` as placeholders).
 
-`check` avisa si falta alguna clave en un idioma. Las traducciones al inglés y al portugués no han sido
-revisadas por hablantes nativos.
+`check` warns if a key is missing in any language.
 
-## Añadir un área
+## Adding an area
 
-1. Elige un id nuevo y un icono existente de `icons.json` (o añade uno: un `path` SVG de 24×24).
-2. Añade el área en `areas.json` y sus textos en `ui.json` (`area_title`, `tab_title`, `area_desc`).
-3. Asigna `area` a los prompts que correspondan.
+1. Pick a new id and an existing icon from `icons.json` (or add one: a 24×24 SVG `path`).
+2. Add the area to `areas.json` and its texts to `ui.json` (`area_title`, `tab_title`, `area_desc`).
+3. Set `area` on the prompts that belong to it.

@@ -1,11 +1,11 @@
-"""Construcción de los enlaces que abren Dynatrace Assist con un prompt ya ejecutado.
+"""Builds the links that open Dynatrace Assist with a prompt already running.
 
-Formato (el mismo que usa la página en JavaScript):
+Format (the same one the page uses in JavaScript):
 
-    https://<host>/ui/intent/dynatrace.davis.copilot/ask-question#<JSON codificado>
+    https://<host>/ui/intent/dynatrace.davis.copilot/ask-question#<encoded JSON>
 
-donde el JSON es ``{"prompt": "...", "execute": true}`` sin espacios y codificado como
-``encodeURIComponent`` (con ``!'()*`` también escapados).
+where the JSON is ``{"prompt": "...", "execute": true}`` without spaces, encoded like
+``encodeURIComponent`` (with ``!'()*`` also escaped).
 """
 import json
 import re
@@ -17,14 +17,14 @@ _TENANT_ID = re.compile(r"[a-z0-9][a-z0-9-]{2,}")
 
 
 def resolve_host(raw):
-    """Convierte lo que escribe el usuario en el host de la app de Dynatrace.
+    """Turns what the user types into the host of the Dynatrace app.
 
     * ``abc12345``                         -> ``abc12345.apps.dynatrace.com``
     * ``https://abc12345.apps.dynatrace.com/...`` -> ``abc12345.apps.dynatrace.com``
     * ``abc12345.live.dynatrace.com``      -> ``abc12345.apps.dynatrace.com``
-    * dominios ``dynatracelabs.com``       -> se respetan
+    * ``dynatracelabs.com`` domains        -> kept as they are
 
-    Lanza ``ValueError`` si no parece un tenant válido.
+    Raises ``ValueError`` if it does not look like a valid tenant.
     """
     s = (raw or "").strip().lower()
     s = re.sub(r"^https?://", "", s)
@@ -33,20 +33,20 @@ def resolve_host(raw):
         s = re.sub(r"\.live\.dynatrace\.com$", ".apps.dynatrace.com", s)
         if _FULL_HOST.fullmatch(s):
             return s
-        raise ValueError("Tenant no válido: %r" % raw)
+        raise ValueError("Invalid tenant: %r" % raw)
     if _TENANT_ID.fullmatch(s):
         return "%s.apps.dynatrace.com" % s
-    raise ValueError("Tenant no válido: %r" % raw)
+    raise ValueError("Invalid tenant: %r" % raw)
 
 
 def build_link(host, prompt):
-    """Enlace de Assist que abre ``host`` con ``prompt`` ya escrito y ejecutado."""
+    """Assist link that opens ``host`` with ``prompt`` already written and running."""
     payload = json.dumps({"prompt": prompt, "execute": True}, ensure_ascii=False, separators=(",", ":"))
-    # quote(safe="") deja sin escapar solo A-Za-z0-9 _ . - ~, igual que encodeURIComponent
-    # tras escapar a mano !'()*
+    # quote(safe="") leaves only A-Za-z0-9 _ . - ~ unescaped, like encodeURIComponent
+    # after escaping !'()* by hand
     return "https://%s%s#%s" % (host, INTENT_PATH, quote(payload, safe=""))
 
 
 def short_id(host):
-    """Primer segmento del host (``abc12345``), saneado para usarlo en nombres de archivo."""
+    """First segment of the host (``abc12345``), sanitised for use in file names."""
     return re.sub(r"[^a-z0-9-]", "", host.split(".")[0])

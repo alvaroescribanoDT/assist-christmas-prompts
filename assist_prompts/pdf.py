@@ -1,7 +1,7 @@
-"""Genera PDF A4 con los enlaces de Assist personalizados para un tenant (y, opcionalmente, un cliente).
+"""Generates A4 PDFs with Assist links personalised for a tenant (and, optionally, a customer).
 
-Usa ``templates/pdf.html`` y Chromium (Playwright) para imprimir. Cada prompt es un botón que abre
-Dynatrace Assist en el tenant con la pregunta ya escrita y ejecutada.
+It uses ``templates/pdf.html`` and Chromium (Playwright) to print. Each prompt is a button that opens
+Dynatrace Assist in the tenant with the question already written and running.
 """
 import html
 import re
@@ -22,9 +22,9 @@ esc = lambda s: html.escape(str(s), quote=True)
 
 
 def spec_text(s, upto=1.0):
-    """Texto con el espectro Dynatrace como color sólido por letra.
+    """Text with the Dynatrace spectrum as a solid colour per letter.
 
-    (El degradado con ``background-clip:text`` deja líneas finas en los PDF.)
+    (A gradient with ``background-clip:text`` leaves thin lines in PDFs.)
     """
     n = max(len(s) - 1, 1)
     out = []
@@ -43,7 +43,7 @@ def icon(icons, name, size=16):
 
 
 def render(host, lang, customer="", data=None):
-    """HTML completo del PDF para ``host`` en el idioma ``lang``."""
+    """Full HTML of the PDF for ``host`` in language ``lang``."""
     d = data or catalog.load()
     u, prompts, icons = d["ui"][lang], d["prompts"], d["icons"]
     h = (PKG / "templates/pdf.html").read_text(encoding="utf-8")
@@ -100,7 +100,7 @@ def _footer(u):
 
 
 def file_name(host, lang, customer=""):
-    """``Assist_Christmas_<Cliente>_<Tenant>[_EN|_PT]`` (sin extensión)."""
+    """``Assist_Christmas_<Customer>_<Tenant>[_EN|_PT]`` (without extension)."""
     cname = ""
     if customer:
         ascii_ = unicodedata.normalize("NFKD", customer).encode("ascii", "ignore").decode()
@@ -109,7 +109,7 @@ def file_name(host, lang, customer=""):
 
 
 def read_tenants(path):
-    """Lee un fichero con un tenant por línea: ``id`` o ``id, Nombre del cliente`` (``#`` = comentario)."""
+    """Reads a file with one tenant per line: ``id`` or ``id, Customer name`` (``#`` = comment)."""
     out = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         line = line.split("#", 1)[0].strip()
@@ -120,8 +120,8 @@ def read_tenants(path):
 
 
 def generate(jobs, langs, out_dir, keep_html=False):
-    """Genera los PDF. ``jobs`` es una lista de ``(tenant, cliente)``. Devuelve las rutas creadas."""
-    from playwright.sync_api import sync_playwright  # import tardío: solo hace falta para el PDF
+    """Generates the PDFs. ``jobs`` is a list of ``(tenant, customer)``. Returns the created paths."""
+    from playwright.sync_api import sync_playwright  # late import: only needed for the PDF
 
     data = catalog.load()
     out = Path(out_dir).resolve()

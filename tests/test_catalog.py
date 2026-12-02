@@ -8,30 +8,30 @@ class Catalog(unittest.TestCase):
     def setUpClass(cls):
         cls.d = catalog.load()
 
-    def test_sin_problemas(self):
+    def test_no_problems(self):
         self.assertEqual(catalog.validate(self.d), [])
 
-    def test_cada_prompt_esta_en_un_area(self):
+    def test_every_prompt_is_in_an_area(self):
         in_areas = [i for a in self.d["areas"] for i in a["ids"]]
         self.assertEqual(sorted(in_areas), sorted(self.d["prompts"]))
 
-    def test_navidad_va_primero(self):
+    def test_christmas_comes_first(self):
         self.assertEqual(self.d["areas"][0]["id"], "xmas")
 
-    def test_los_prompts_son_de_solo_lectura(self):
-        # Los prompts piden analizar/consultar; no deben pedir cambios en el entorno.
+    def test_prompts_are_read_only(self):
+        # Prompts ask to analyse/query; they must not ask for changes in the environment.
         verbos = ("elimina", "borra", "crea ", "modifica", "reinicia", "despliega", "delete", "restart")
         for pid, p in self.d["prompts"].items():
             txt = p["es"]["p"].lower()
             for v in verbos:
-                self.assertNotIn(v, txt, "%s contiene «%s»" % (pid, v.strip()))
+                self.assertNotIn(v, txt, "%s contains “%s”" % (pid, v.strip()))
 
-    def test_textos_de_ui_completos(self):
+    def test_ui_texts_complete(self):
         for lang in ("en", "pt"):
             self.assertFalse(set(self.d["ui"]["es"]) - set(self.d["ui"][lang]), lang)
 
-    def test_sin_identificadores_de_tenants_reales(self):
-        # Un tenant tiene la forma «3 letras + 5 cifras». Solo se admiten los de ejemplo.
+    def test_no_real_tenant_ids(self):
+        # A tenant looks like "3 letters + 5 digits". Only the example ones are allowed.
         import json
         import re
         blob = json.dumps(self.d, ensure_ascii=False).lower()

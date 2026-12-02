@@ -1,4 +1,4 @@
-"""Genera la página web (un solo HTML sin dependencias externas)."""
+"""Builds the web page (a single HTML file with no external dependencies)."""
 import base64
 import json
 import re
@@ -11,11 +11,11 @@ PKG = Path(__file__).resolve().parent
 
 
 def print_css():
-    """CSS del documento imprimible, tomado de la plantilla del PDF.
+    """CSS of the printable document, taken from the PDF template.
 
-    Se reutiliza el CSS de ``templates/pdf.html`` para que el PDF generado desde la página y el
-    generado por línea de comandos sean idénticos. Todas las clases llevan el prefijo ``pd-`` y
-    las reglas se limitan al contenedor ``#printDoc`` para no chocar con los estilos de la página.
+    The CSS of ``templates/pdf.html`` is reused so that the PDF generated from the page and the
+    one generated from the command line are identical. All classes get the ``pd-`` prefix and the
+    rules are scoped to the ``#printDoc`` container so they do not clash with the page styles.
     """
     tpl = (PKG / "templates/pdf.html").read_text(encoding="utf-8")
     css = re.search(r"<style>(.*?)</style>", tpl, re.S).group(1)
@@ -35,11 +35,11 @@ def _data_uri(path):
 
 
 def build(out_path):
-    """Escribe la página en ``out_path`` y devuelve su ruta."""
+    """Writes the page to ``out_path`` and returns its path."""
     d = catalog.load()
     problems = catalog.validate(d)
     if problems:
-        raise SystemExit("Catálogo no válido:\n  - " + "\n  - ".join(problems))
+        raise SystemExit("Invalid catalog:\n  - " + "\n  - ".join(problems))
     data = {
         "areas": [{"id": a["id"], "icon": a["icon"], "ids": a["ids"]} for a in d["areas"]],
         "prompts": d["prompts"],
