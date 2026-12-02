@@ -6,6 +6,10 @@ cliente deje su entorno en orden antes de irse de vacaciones y, de paso, descubr
 
 > **Iniciativa personal del equipo de Dynatrace Iberia.** No es un producto de Dynatrace, no tiene soporte
 > oficial y su uso es bajo la responsabilidad de quien lo utiliza. Ver [Avisos](#avisos).
+>
+> **Repositorio de uso interno.** Incluye la fuente DTFlow, el logo de Dynatrace y capturas de la interfaz
+> para que la página y el PDF se generen con la marca correcta. Compártelo solo con compañeros de
+> Dynatrace; no lo publiques fuera de la compañía.
 
 *English summary:* a catalog of 44 read-only prompts (ES/EN/PT) for Dynatrace Assist, a single-file
 landing page that turns a tenant ID into one-click deep links, and a PDF generator (also available
@@ -51,17 +55,13 @@ Nombre de los PDF: `Assist_Christmas_<Cliente>_<Tenant>.pdf` (`_EN` / `_PT` en e
 
 ### Recursos de marca (fuente y logo)
 
-La fuente **DTFlow** y el logo de Dynatrace son material de marca y **no se incluyen en este repositorio**.
-El generador los busca en `DT_BRAND_ASSETS` (por defecto `~/.claude/skills/dt-slides/assets`) con esta estructura:
+La fuente **DTFlow** y el logo de Dynatrace están en `assist_prompts/brand_assets/`, así que la página y el
+PDF salen con la marca correcta nada más clonar el repositorio. Son material de marca de Dynatrace: por eso
+el repositorio es de **uso interno**. Para usar otros recursos, apunta `DT_BRAND_ASSETS` a una carpeta con la
+misma estructura (`fonts/DTFlow-*.otf` e `images/dt-logo-white-horizontal.svg`). Si faltan, se genera con una
+tipografía de sistema y el nombre «dynatrace» en texto, y se avisa.
 
-```
-<assets>/fonts/DTFlow-{Hairline,Light,Medium,Semibold,Bold}.otf
-<assets>/images/dt-logo-white-horizontal.svg
-```
-
-Si no existen, la página y el PDF se generan igualmente con una tipografía de sistema y el nombre
-«dynatrace» en texto. Las capturas de `assist_prompts/assets/` (menú de Assist e icono) proceden de la
-interfaz de Dynatrace; revisa su uso antes de publicar el repositorio fuera de la compañía.
+Las capturas de `assist_prompts/assets/` (menú de Assist e icono) proceden de la interfaz de Dynatrace.
 
 ## Estructura
 
@@ -72,11 +72,12 @@ assist_prompts/
   catalog.py        carga y validación del catálogo
   site.py           genera la página (un HTML)
   pdf.py            genera los PDF con Chromium (Playwright)
-  brand.py          fuente y logo de marca (opcionales)
+  brand.py          carga la fuente y el logo de marca
   illustrations.py  árbol de Navidad en SVG
   templates/        site.html (página) y pdf.html (PDF)
   data/             ui.json (textos ES/EN/PT) e icons.json
   assets/           capturas de Assist usadas en la página
+  brand_assets/     fuente DTFlow y logo de Dynatrace (uso interno)
 docs/               arquitectura, diseño de prompts, edición del catálogo y PDF
 tests/              pruebas (enlaces, catálogo y paridad JavaScript/Python)
 ```
@@ -110,4 +111,4 @@ son idénticos a los de Python para los 44 prompts en los tres idiomas (se omite
 
 ## Licencia
 
-Pendiente de definir por el propietario del repositorio.
+Pendiente de definir. Mientras tanto, todos los derechos reservados: uso interno de Dynatrace.

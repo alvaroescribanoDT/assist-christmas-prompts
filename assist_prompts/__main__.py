@@ -29,8 +29,6 @@ def main(argv=None):
         problems = catalog.validate()
         for x in problems:
             print("✗", x)
-        for x in catalog.warnings():
-            print("aviso:", x)
         if not problems:
             print("✓ catálogo correcto: %d prompts" % len(catalog.load()["prompts"]))
         return 1 if problems else 0

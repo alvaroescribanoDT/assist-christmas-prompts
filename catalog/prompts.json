@@ -138,7 +138,7 @@
   },
   "pt": {
    "title": "Top 5 de problemas da semana por impacto, com causa raiz e por onde começar a verificar",
-   "prompt": "Analisa os problemas detetados nos últimos 7 dias. Dá-me um top 5 por impacto (utilizadores, serviços afetados, duração) com a causa raiz e o que verificarias primeiro. Se não houver utilizadores afetados, ordena por duração e nº de entidades. Se não houver problemas ou faltar causa raiz, di-lo explicitamente."
+   "prompt": "Analisa os problemas detetados nos últimos 7 dias. Dá-me um top 5 por impacto (utilizadores, serviços afetados, duração) com a causa raiz e o que verificarias primeiro. Sem utilizadores afetados, ordena por duração e nº de entidades. Se não houver problemas ou faltar causa raiz, di-lo."
   }
  },
  {
@@ -205,7 +205,7 @@
   },
   "en": {
    "title": "Services with the highest failure rate, with their most frequent exception or log and a fix hint",
-   "prompt": "What are the 5 services with the highest failure rate in the last 7 days, with at least 100 requests? Exclude Dynatrace synthetic services. For each one give the most frequent exception or error log and a hint to fix it. If there are fewer than 5, return only the real ones. If there are no errors or traces, say so."
+   "prompt": "What are the 5 services with the highest failure rate in the last 7 days, with at least 100 requests? Exclude Dynatrace synthetic services. For each, give the most frequent exception or error log and a fix hint. If fewer than 5, only the real ones. If no errors or traces, say so."
   },
   "pt": {
    "title": "Serviços com maior taxa de falhas, com a exceção ou log mais frequente e uma pista para corrigir",
@@ -464,7 +464,7 @@
   },
   "en": {
    "title": "Kubernetes workloads with the biggest gap between requested resources (requests) and real usage",
-   "prompt": "In the last 14 days, which 5 Kubernetes workloads have the biggest gap between requested (requests) and actual CPU or memory usage? Calculate the margin per replica, separating DaemonSets and Deployments. Check units and that values are reasonable. If there are fewer than 5, only the real ones. If there are no requests, say so."
+   "prompt": "In the last 14 days, which 5 Kubernetes workloads have the biggest gap between requested (requests) and actual CPU or memory usage? Calculate the margin per replica, separating DaemonSets and Deployments. Check units and plausibility. If fewer than 5, only the real ones. No requests? Say so."
   },
   "pt": {
    "title": "Workloads Kubernetes com maior diferença entre recursos pedidos (requests) e uso real",
@@ -626,7 +626,7 @@
   },
   "en": {
    "title": "Cloud resources with the most errors, throttling or restarts: instances, managed DBs, load balancers and queues",
-   "prompt": "In the last 7 days, which 5 cloud resources (instances, managed DBs, load balancers, queues) have the most errors, throttling or restarts according to their metrics? Give service, region and likely cause. Separate 'Observed' from 'Hypothesis'. If there are only indirect signals or no cloud data, say so."
+   "prompt": "In the last 7 days, which 5 cloud resources (instances, managed DBs, load balancers, queues) have the most errors, throttling or restarts per their metrics? Give service, region and likely cause. Separate 'Observed' from 'Hypothesis'. If only indirect signals or no cloud data, say so."
   },
   "pt": {
    "title": "Recursos cloud com mais erros, throttling ou reinícios: instâncias, BD geridas, balanceadores e filas",
@@ -695,7 +695,7 @@
   },
   "en": {
    "title": "Idle or oversized cloud resources based on real metrics: what to shut down or resize",
-   "prompt": "In the last 14 days, which cloud resources are idle or oversized according to real metrics (minimum CPU, unattached volumes, load balancers or NAT without traffic)? Do not infer it from the name. Say what to shut down or resize. Separate 'Observed' from 'Hypothesis'. If there is no cloud data, say so."
+   "prompt": "In the last 14 days, which cloud resources are idle or oversized per real metrics (minimum CPU, unattached volumes, load balancers or NAT without traffic)? Don't infer it from the name. Say what to shut down or resize. Separate 'Observed' from 'Hypothesis'. If no cloud data, say so."
   },
   "pt": {
    "title": "Recursos cloud inativos ou sobredimensionados segundo métricas reais: o que desligar ou redimensionar",

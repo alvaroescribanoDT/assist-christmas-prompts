@@ -59,5 +59,6 @@ Decisiones de diseño del PDF que conviene conocer:
 
 ## Marca
 
-La fuente DTFlow y el logo no están en el repositorio (ver `brand.py`). Sin ellos, la salida usa fuentes de
-sistema y el nombre en texto. Los colores siguen la paleta Dynatrace Corporate 2026.
+La fuente DTFlow y el logo están en `assist_prompts/brand_assets/` (ver `brand.py`), por lo que el repositorio
+es de uso interno. Si se usara otra carpeta sin esos archivos, la salida usa fuentes de sistema y el nombre en
+texto. Los colores siguen la paleta Dynatrace Corporate 2026.

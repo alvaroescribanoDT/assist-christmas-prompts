@@ -26,8 +26,8 @@ salieron de esas pruebas; no incluye datos de ningún cliente.
     ordena por duración y número de entidades»); si no, el top cambia entre ejecuciones.
 11. **Excluye el ruido propio de la plataforma** (por ejemplo, los servicios sintéticos de Dynatrace) en los
     rankings de servicios.
-12. **Solo lectura y ≤ 300 caracteres** en el texto original en español. Los prompts consultan y analizan;
-    nunca piden cambios en el entorno.
+12. **Solo lectura y ≤ 300 caracteres**, en los tres idiomas (`python -m assist_prompts check` lo comprueba).
+    Los prompts consultan y analizan; nunca piden cambios en el entorno.
 
 ## Modos de fallo observados
 

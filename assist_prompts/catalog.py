@@ -5,7 +5,7 @@ from pathlib import Path
 PKG = Path(__file__).resolve().parent
 ROOT = PKG.parent
 LANGS = ("es", "en", "pt")
-MAX_PROMPT_CHARS = 300  # límite de diseño del prompt en español (la fuente); las traducciones pueden ser algo más largas
+MAX_PROMPT_CHARS = 300  # límite de diseño de cada prompt, en los tres idiomas
 
 
 def _json(path):
@@ -48,17 +48,11 @@ def validate(data=None):
         for l in LANGS:
             if not p[l]["t"].strip() or not p[l]["p"].strip():
                 problems.append("%s: falta título o prompt en %s" % (pid, l))
-            elif l == "es" and len(p[l]["p"]) > MAX_PROMPT_CHARS:
-                problems.append("%s: el prompt en es tiene %d caracteres (máx. %d)" % (pid, len(p[l]["p"]), MAX_PROMPT_CHARS))
+            elif len(p[l]["p"]) > MAX_PROMPT_CHARS:
+                problems.append("%s: el prompt en %s tiene %d caracteres (máx. %d)" % (pid, l, len(p[l]["p"]), MAX_PROMPT_CHARS))
     for l in LANGS:
         missing = set(d["ui"]["es"]) - set(d["ui"][l])
         if missing:
             problems.append("ui.json: faltan en %s las claves %s" % (l, sorted(missing)))
     return problems
 
-
-def warnings(data=None):
-    """Avisos no bloqueantes: traducciones que superan el límite de longitud del original."""
-    d = data or load()
-    return ["%s: el prompt en %s tiene %d caracteres (objetivo %d)" % (pid, l, len(p[l]["p"]), MAX_PROMPT_CHARS)
-            for pid, p in d["prompts"].items() for l in LANGS if l != "es" and len(p[l]["p"]) > MAX_PROMPT_CHARS]

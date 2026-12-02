@@ -1,14 +1,14 @@
 """Recursos de marca Dynatrace (fuente DTFlow y logo).
 
-Estos archivos NO se incluyen en el repositorio porque son material de marca. Se leen de una
-carpeta con esta estructura::
+Están incluidos en ``assist_prompts/brand_assets/`` (solo para uso interno de Dynatrace; ver el
+README) con esta estructura::
 
-    <assets>/fonts/DTFlow-{Hairline,Light,Medium,Semibold,Bold}.otf
-    <assets>/images/dt-logo-white-horizontal.svg
+    brand_assets/fonts/DTFlow-{Hairline,Light,Medium,Semibold,Bold}.otf
+    brand_assets/images/dt-logo-white-horizontal.svg
 
-La carpeta se toma, por orden, de la variable de entorno ``DT_BRAND_ASSETS`` o de
-``~/.claude/skills/dt-slides/assets``. Si no existe, se genera igualmente la página con una
-tipografía de sistema y el nombre «Dynatrace» en texto, y se avisa por pantalla.
+Se puede usar otra carpeta con la misma estructura mediante la variable de entorno
+``DT_BRAND_ASSETS``. Si faltan, se genera igualmente la página con una tipografía de sistema y el
+nombre «Dynatrace» en texto, y se avisa por pantalla.
 """
 import base64
 import os
@@ -16,7 +16,7 @@ import re
 import sys
 from pathlib import Path
 
-DEFAULT_DIR = Path.home() / ".claude/skills/dt-slides/assets"
+DEFAULT_DIR = Path(__file__).resolve().parent / "brand_assets"
 FONT_WEIGHTS = [("Hairline", 100), ("Light", 300), ("Medium", 500), ("Semibold", 600), ("Bold", 700)]
 
 
