@@ -41,11 +41,17 @@ More details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Examples
 
-- [`examples/Assist_Christmas_MiEmpresa_abc12345.pdf`](examples/Assist_Christmas_MiEmpresa_abc12345.pdf): a sample
-  PDF generated for the fictitious tenant `abc12345` and the company “Mi empresa”. Its buttons point to a tenant
-  that does not exist; use it to see the layout, not to test the links.
-- The already-built page (`index.html`) and sample PDFs in the three languages are attached to the
-  [releases](../../releases) so they do not bloat the repository history.
+In [`examples/`](examples/):
+
+- [`index.html`](examples/index.html): the built page (single file). Download it and open it in a browser; type
+  any Tenant ID to get working links. GitHub shows HTML as source code, so use *Download raw file*.
+- [`Assist_Christmas_MiEmpresa_abc12345.pdf`](examples/Assist_Christmas_MiEmpresa_abc12345.pdf) (Spanish) and
+  [`Assist_Christmas_MiEmpresa_abc12345_EN.pdf`](examples/Assist_Christmas_MiEmpresa_abc12345_EN.pdf) (English):
+  sample PDFs generated for the fictitious tenant `abc12345` and the company “Mi empresa”. Their buttons point to a
+  tenant that does not exist; use them to see the layout, not to test the links.
+
+The same files, plus the Portuguese PDF, are attached to the [releases](../../releases). Rebuild the examples
+after changing the catalog or the templates (`python -m assist_prompts site` and `pdf`).
 
 ## Getting started
 
