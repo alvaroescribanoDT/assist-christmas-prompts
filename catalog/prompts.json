@@ -1,0 +1,1032 @@
+[
+ {
+  "id": "nav-02",
+  "area": "xmas",
+  "tags": [
+   "problems"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Dynatrace Intelligence (problemas)"
+  ],
+  "es": {
+   "title": "Problemas abiertos o repetidos 3 o más veces en 30 días y cuáles resolver primero",
+   "prompt": "¿Qué problemas siguen abiertos ahora o se han repetido 3 o más veces en los últimos 30 días? Top 5 por impacto con causa raíz y qué resolvería primero. Sin usuarios afectados, ordena por duración y nº de entidades. Si no hay ninguno, dilo explícitamente."
+  },
+  "en": {
+   "title": "Problems open now or repeated 3+ times in 30 days, and which to fix first",
+   "prompt": "Which problems are still open now or have repeated 3 or more times in the last 30 days? Top 5 by impact with root cause and what you would fix first. With no affected users, sort by duration and number of entities. If there are none, say so explicitly."
+  },
+  "pt": {
+   "title": "Problemas abertos ou repetidos 3 ou mais vezes em 30 dias e quais resolver primeiro",
+   "prompt": "Que problemas continuam abertos agora ou repetiram-se 3 ou mais vezes nos últimos 30 dias? Top 5 por impacto com causa raiz e o que resolverias primeiro. Sem utilizadores afetados, ordena por duração e nº de entidades. Se não houver nenhum, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "nav-03",
+  "area": "xmas",
+  "tags": [
+   "problems"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Eventos y problemas en Grail"
+  ],
+  "es": {
+   "title": "Alertas más frecuentes o desatendidas: cuáles silenciar, ajustar o mantener en las guardias reducidas",
+   "prompt": "En los últimos 30 días, ¿qué 5 alertas o problemas se disparan más, se cierran solos o nadie atiende? Indica cuál silenciaría, ajustaría o mantendría para unas guardias reducidas. Si no hay datos, dilo explícitamente."
+  },
+  "en": {
+   "title": "Most frequent or unattended alerts: which to silence, tune or keep for reduced on-call",
+   "prompt": "In the last 30 days, which 5 alerts or problems fire the most, close by themselves or nobody handles? Say which you would silence, tune or keep for a reduced on-call rota. If there is no data, say so explicitly."
+  },
+  "pt": {
+   "title": "Alertas mais frequentes ou sem atenção: quais silenciar, ajustar ou manter nas escalas reduzidas",
+   "prompt": "Nos últimos 30 dias, que 5 alertas ou problemas disparam mais, fecham sozinhos ou ninguém atende? Indica qual silenciarias, ajustarias ou manterias para uma escala reduzida. Se não houver dados, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "nav-01",
+  "area": "xmas",
+  "tags": [
+   "svc"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Trazas o métricas de servicio",
+   "Al menos 30 días de historial"
+  ],
+  "es": {
+   "title": "Servicios que han empeorado en errores o latencia: últimos 14 días frente a los 30 previos",
+   "prompt": "Compara los últimos 14 días con los 30 previos: ¿qué 5 servicios, con mín. 100 peticiones, han empeorado más en errores o latencia? Excluye los sintéticos de Dynatrace. Indica causa observada. Verifica unidades. Si hay menos de 5, solo los reales. Qué haría primero. Si no hay datos, dilo."
+  },
+  "en": {
+   "title": "Services that got worse in errors or latency: last 14 days versus the previous 30",
+   "prompt": "Compare the last 14 days with the previous 30: which 5 services, with at least 100 requests, got worse in errors or latency? Exclude Dynatrace synthetic services. Give the observed cause. Check units. If fewer than 5, only the real ones. What would you do first. If there is no data, say so."
+  },
+  "pt": {
+   "title": "Serviços que pioraram em erros ou latência: últimos 14 dias face aos 30 anteriores",
+   "prompt": "Compara os últimos 14 dias com os 30 anteriores: que 5 serviços, com pelo menos 100 pedidos, pioraram mais em erros ou latência? Exclui os sintéticos da Dynatrace. Indica a causa observada. Verifica unidades. Se houver menos de 5, só os reais. O que farias primeiro. Se não houver dados, di-lo."
+  }
+ },
+ {
+  "id": "nav-04",
+  "area": "xmas",
+  "tags": [
+   "hosts"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Host monitoring (OneAgent o OTel hostmetrics)",
+   "30 días de métricas"
+  ],
+  "es": {
+   "title": "Hosts, discos o volúmenes que podrían superar el 90 % en las próximas 4 semanas, con fecha estimada",
+   "prompt": "Según la tendencia de los últimos 30 días, ¿qué hosts, discos o volúmenes podrían superar el 90% de uso de disco, CPU o memoria en las próximas 4 semanas? Hasta 5; si hay menos, devuelve solo los reales. Indica fecha estimada y qué haría primero. Si no hay datos, dilo."
+  },
+  "en": {
+   "title": "Hosts, disks or volumes that could exceed 90% in the next 4 weeks, with an estimated date",
+   "prompt": "Based on the trend of the last 30 days, which hosts, disks or volumes could exceed 90% disk, CPU or memory usage in the next 4 weeks? Up to 5; if fewer, return only the real ones. Give the estimated date and what you would do first. If there is no data, say so."
+  },
+  "pt": {
+   "title": "Hosts, discos ou volumes que podem superar 90% nas próximas 4 semanas, com data estimada",
+   "prompt": "Segundo a tendência dos últimos 30 dias, que hosts, discos ou volumes poderão superar 90% de uso de disco, CPU ou memória nas próximas 4 semanas? Até 5; se houver menos, devolve só os reais. Indica a data estimada e o que farias primeiro. Se não houver dados, di-lo."
+  }
+ },
+ {
+  "id": "nav-06",
+  "area": "xmas",
+  "tags": [
+   "slo",
+   "svc"
+  ],
+  "sensitive": false,
+  "requires": [
+   "SLOs definidos"
+  ],
+  "es": {
+   "title": "SLOs con menos presupuesto de error o, si no hay SLOs, servicios con más tráfico y peor disponibilidad",
+   "prompt": "¿Qué 5 SLOs tienen menos presupuesto de error restante en los últimos 30 días? Si no hay SLOs definidos, di cuáles son los 5 servicios con más tráfico y peor disponibilidad. Indica estado y qué haría para protegerlos."
+  },
+  "en": {
+   "title": "SLOs with the least error budget left or, if there are none, services with the most traffic and worst availability",
+   "prompt": "Which 5 SLOs have the least remaining error budget in the last 30 days? If no SLOs are defined, tell me which are the 5 services with the most traffic and worst availability. Give their status and what you would do to protect them."
+  },
+  "pt": {
+   "title": "SLOs com menos orçamento de erro ou, se não houver, serviços com mais tráfego e pior disponibilidade",
+   "prompt": "Que 5 SLOs têm menos orçamento de erro restante nos últimos 30 dias? Se não houver SLOs definidos, indica os 5 serviços com mais tráfego e pior disponibilidade. Indica o estado e o que farias para os proteger."
+  }
+ },
+ {
+  "id": "sre-01",
+  "area": "sre",
+  "tags": [
+   "problems"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Dynatrace Intelligence (detección de problemas)",
+   "OneAgent u OpenTelemetry con topología"
+  ],
+  "es": {
+   "title": "Top 5 de problemas de la semana por impacto, con causa raíz y por dónde empezar a revisar",
+   "prompt": "Analiza los problemas detectados en los últimos 7 días. Dame un top 5 por impacto (usuarios, servicios afectados, duración) con su causa raíz y qué revisaría primero. Si no hay usuarios afectados, ordena por duración y nº de entidades. Si no hay problemas o falta causa raíz, dilo explícitamente."
+  },
+  "en": {
+   "title": "Top 5 problems of the week by impact, with root cause and where to start looking",
+   "prompt": "Analyze the problems detected in the last 7 days. Give me a top 5 by impact (users, affected services, duration) with root cause and what you would check first. If there are no affected users, sort by duration and number of entities. If there are no problems or no root cause, say so explicitly."
+  },
+  "pt": {
+   "title": "Top 5 de problemas da semana por impacto, com causa raiz e por onde começar a verificar",
+   "prompt": "Analisa os problemas detetados nos últimos 7 dias. Dá-me um top 5 por impacto (utilizadores, serviços afetados, duração) com a causa raiz e o que verificarias primeiro. Se não houver utilizadores afetados, ordena por duração e nº de entidades. Se não houver problemas ou faltar causa raiz, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "sre-02",
+  "area": "sre",
+  "tags": [
+   "problems"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Dynatrace Intelligence (detección de problemas)",
+   "30 días de historial de eventos"
+  ],
+  "es": {
+   "title": "Problemas que se repiten sobre las mismas entidades en 30 días, con causa común y cómo evitarlos",
+   "prompt": "En los últimos 30 días, ¿qué problemas se repiten más veces sobre las mismas entidades? Top 5 con nº de ocurrencias (a igualdad, por duración y nº de entidades), causa raíz común y una acción para evitarlo. Separa 'Observado' de 'Hipótesis'. Si no hay recurrencias, dilo explícitamente."
+  },
+  "en": {
+   "title": "Problems that keep recurring on the same entities in 30 days, with common cause and how to prevent them",
+   "prompt": "In the last 30 days, which problems repeat the most on the same entities? Top 5 with number of occurrences (ties broken by duration and number of entities), common root cause and an action to prevent them. Separate 'Observed' from 'Hypothesis'. If there are no recurrences, say so explicitly."
+  },
+  "pt": {
+   "title": "Problemas que se repetem nas mesmas entidades em 30 dias, com causa comum e como evitá-los",
+   "prompt": "Nos últimos 30 dias, que problemas se repetem mais vezes nas mesmas entidades? Top 5 com nº de ocorrências (em caso de empate, por duração e nº de entidades), causa raiz comum e uma ação para evitar que se repitam. Separa 'Observado' de 'Hipótese'. Se não houver recorrências, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "sre-03",
+  "area": "sre",
+  "tags": [
+   "problems"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Eventos y problemas en Grail"
+  ],
+  "es": {
+   "title": "Alertas que se disparan y se cierran solas en menos de 15 minutos: cuáles ajustar o desactivar",
+   "prompt": "En los últimos 14 días, ¿qué eventos o alertas se disparan más y se cierran solos en menos de 15 minutos? Dame un top 5 con frecuencia y si conviene ajustar umbral o desactivarlas. Si no hay datos suficientes, dilo explícitamente."
+  },
+  "en": {
+   "title": "Alerts that fire and close by themselves in under 15 minutes: which to tune or disable",
+   "prompt": "In the last 14 days, which events or alerts fire the most and close by themselves in under 15 minutes? Give me a top 5 with frequency and whether I should tune the threshold or disable them. If there is not enough data, say so explicitly."
+  },
+  "pt": {
+   "title": "Alertas que disparam e fecham sozinhos em menos de 15 minutos: quais ajustar ou desativar",
+   "prompt": "Nos últimos 14 dias, que eventos ou alertas disparam mais e fecham sozinhos em menos de 15 minutos? Dá-me um top 5 com frequência e se convém ajustar o limiar ou desativá-los. Se não houver dados suficientes, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "dev-01",
+  "area": "dev",
+  "tags": [
+   "traces"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Trazas distribuidas (OneAgent u OpenTelemetry)",
+   "Logs en Grail (opcional, mejora el resultado)"
+  ],
+  "es": {
+   "title": "Servicios con mayor tasa de fallos, con su excepción o log más frecuente y una pista de corrección",
+   "prompt": "¿Cuáles son los 5 servicios con mayor tasa de fallos en los últimos 7 días, con al menos 100 peticiones? Excluye los sintéticos de Dynatrace. De cada uno da la excepción o log de error más frecuente y una pista para corregirlo. Si hay menos de 5, solo los reales. Si no hay errores o trazas, dilo."
+  },
+  "en": {
+   "title": "Services with the highest failure rate, with their most frequent exception or log and a fix hint",
+   "prompt": "What are the 5 services with the highest failure rate in the last 7 days, with at least 100 requests? Exclude Dynatrace synthetic services. For each one give the most frequent exception or error log and a hint to fix it. If there are fewer than 5, return only the real ones. If there are no errors or traces, say so."
+  },
+  "pt": {
+   "title": "Serviços com maior taxa de falhas, com a exceção ou log mais frequente e uma pista para corrigir",
+   "prompt": "Quais são os 5 serviços com maior taxa de falhas nos últimos 7 dias, com pelo menos 100 pedidos? Exclui os sintéticos da Dynatrace. De cada um indica a exceção ou o log de erro mais frequente e uma pista para corrigir. Se houver menos de 5, só os reais. Se não houver erros ou traces, di-lo."
+  }
+ },
+ {
+  "id": "dev-02",
+  "area": "dev",
+  "tags": [
+   "traces"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Trazas distribuidas (OneAgent u OpenTelemetry)"
+  ],
+  "es": {
+   "title": "Endpoints con peor p95 y dónde se va el tiempo: base de datos, llamadas externas o código",
+   "prompt": "En los últimos 7 días, ¿qué 5 endpoints tienen peor tiempo de respuesta p95 con volumen relevante? Indica servicio, p95 y dónde se va el tiempo (BD, llamadas externas, código). Si no hay trazas suficientes, dilo explícitamente."
+  },
+  "en": {
+   "title": "Endpoints with the worst p95 and where the time goes: database, external calls or code",
+   "prompt": "In the last 7 days, which 5 endpoints have the worst p95 response time with relevant volume? Give service, p95 and where the time goes (DB, external calls, code). If there are not enough traces, say so explicitly."
+  },
+  "pt": {
+   "title": "Endpoints com pior p95 e onde se vai o tempo: base de dados, chamadas externas ou código",
+   "prompt": "Nos últimos 7 dias, que 5 endpoints têm pior tempo de resposta p95 com volume relevante? Indica serviço, p95 e onde se vai o tempo (BD, chamadas externas, código). Se não houver traces suficientes, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "dev-03",
+  "area": "dev",
+  "tags": [
+   "deploy",
+   "traces"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Eventos de despliegue (OneAgent, API de eventos o integración CI/CD)",
+   "Trazas distribuidas"
+  ],
+  "es": {
+   "title": "Despliegues que coinciden con más errores o latencia, separando lo observado de la hipótesis",
+   "prompt": "En los últimos 14 días, ¿qué despliegues o cambios de versión coinciden con un aumento medible de errores o latencia? Incluye solo casos con evento de despliegue y empeoramiento real, con servicio, fecha y métrica. Separa 'Observado' de 'Hipótesis'. Si no hay eventos de despliegue, dilo."
+  },
+  "en": {
+   "title": "Deployments that coincide with more errors or latency, separating what is observed from hypothesis",
+   "prompt": "In the last 14 days, which deployments or version changes coincide with a measurable increase in errors or latency? Include only cases with a deployment event and a real degradation, with service, date and metric. Separate 'Observed' from 'Hypothesis'. If there are no deployment events, say so."
+  },
+  "pt": {
+   "title": "Deployments que coincidem com mais erros ou latência, separando o observado da hipótese",
+   "prompt": "Nos últimos 14 dias, que deployments ou mudanças de versão coincidem com um aumento mensurável de erros ou latência? Inclui só casos com evento de deployment e degradação real, com serviço, data e métrica. Separa 'Observado' de 'Hipótese'. Se não houver eventos de deployment, di-lo."
+  }
+ },
+ {
+  "id": "tl-01",
+  "area": "tl",
+  "tags": [
+   "traces"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Trazas distribuidas (OneAgent u OpenTelemetry)"
+  ],
+  "es": {
+   "title": "Origen del fallo en las trazas con error y llamadas que propagan el error aguas abajo",
+   "prompt": "Para las trazas con error de las últimas 24 horas, ¿qué servicio es el origen del fallo (primer span que falla) y qué llamadas propagan el error aguas abajo? Top 5 con nº de trazas afectadas. Si no hay trazas con error, dilo explícitamente."
+  },
+  "en": {
+   "title": "Where the failure starts in error traces and which calls propagate the error downstream",
+   "prompt": "For error traces in the last 24 hours, which service is the origin of the failure (first failing span) and which calls propagate the error downstream? Top 5 with number of affected traces. If there are no error traces, say so explicitly."
+  },
+  "pt": {
+   "title": "Onde começa a falha nos traces com erro e que chamadas propagam o erro a jusante",
+   "prompt": "Para os traces com erro das últimas 24 horas, que serviço é a origem da falha (primeiro span que falha) e que chamadas propagam o erro a jusante? Top 5 com nº de traces afetados. Se não houver traces com erro, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "tl-02",
+  "area": "tl",
+  "tags": [
+   "traces"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Trazas distribuidas"
+  ],
+  "es": {
+   "title": "Dependencias (HTTP externas, BD, mensajería) que más latencia o errores aportan a las trazas",
+   "prompt": "En los últimos 7 días, ¿qué 5 dependencias (HTTP externas, bases de datos, mensajería) aportan más latencia o errores a mis trazas? Indica servicio llamante, destino y peso en el tiempo total. Si no hay trazas, dilo explícitamente."
+  },
+  "en": {
+   "title": "Dependencies (external HTTP, DB, messaging) adding the most latency or errors to your traces",
+   "prompt": "In the last 7 days, which 5 dependencies (external HTTP, databases, messaging) add the most latency or errors to my traces? Give calling service, destination and weight in total time. If there are no traces, say so explicitly."
+  },
+  "pt": {
+   "title": "Dependências (HTTP externas, BD, mensagens) que mais latência ou erros trazem aos teus traces",
+   "prompt": "Nos últimos 7 dias, que 5 dependências (HTTP externas, bases de dados, mensagens) trazem mais latência ou erros aos meus traces? Indica serviço chamador, destino e peso no tempo total. Se não houver traces, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "tl-03",
+  "area": "tl",
+  "tags": [
+   "logs"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Logs en Grail"
+  ],
+  "es": {
+   "title": "Mensajes de error en logs nuevos o con mayor aumento frente a los 7 días anteriores",
+   "prompt": "¿Qué mensajes de error en logs han aparecido por primera vez o han aumentado más en los últimos 7 días frente a los 7 anteriores? Top 5 por servicio con un ejemplo de mensaje. Si no hay logs, dilo explícitamente."
+  },
+  "en": {
+   "title": "Log error messages that are new or have grown the most versus the previous 7 days",
+   "prompt": "Which error messages in logs appeared for the first time or increased the most in the last 7 days compared to the previous 7? Top 5 per service with a message example. If there are no logs, say so explicitly."
+  },
+  "pt": {
+   "title": "Mensagens de erro nos logs novas ou com maior aumento face aos 7 dias anteriores",
+   "prompt": "Que mensagens de erro nos logs apareceram pela primeira vez ou aumentaram mais nos últimos 7 dias face aos 7 anteriores? Top 5 por serviço com um exemplo de mensagem. Se não houver logs, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "tl-04",
+  "area": "tl",
+  "tags": [
+   "logs"
+  ],
+  "sensitive": true,
+  "requires": [
+   "Logs en Grail"
+  ],
+  "es": {
+   "title": "Logs de error de las últimas 24 horas agrupados por patrón: cuáles son ruido y cuáles fallo real",
+   "prompt": "Agrupa los logs de error de las últimas 24 horas por patrón de mensaje: top 5 con nº de ocurrencias, servicios afectados y un ejemplo. Indica cuáles parecen ruido y cuáles un fallo real. Si no hay logs de error, dilo explícitamente."
+  },
+  "en": {
+   "title": "Error logs from the last 24 hours grouped by pattern: which are noise and which are real failures",
+   "prompt": "Group the error logs of the last 24 hours by message pattern: top 5 with number of occurrences, affected services and an example. Say which look like noise and which like a real failure. If there are no error logs, say so explicitly."
+  },
+  "pt": {
+   "title": "Logs de erro das últimas 24 horas agrupados por padrão: quais são ruído e quais falha real",
+   "prompt": "Agrupa os logs de erro das últimas 24 horas por padrão de mensagem: top 5 com nº de ocorrências, serviços afetados e um exemplo. Indica quais parecem ruído e quais uma falha real. Se não houver logs de erro, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "tl-05",
+  "area": "tl",
+  "tags": [
+   "traces",
+   "logs"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Trazas distribuidas",
+   "Logs en Grail con correlación de trazas (trace_id)"
+  ],
+  "es": {
+   "title": "Trazas con error más frecuentes con sus logs correlacionados y la causa más probable",
+   "prompt": "Toma las 5 trazas con error más frecuentes de las últimas 24 horas y muestra para cada una los logs de error correlacionados y la causa más probable. Si no hay correlación entre trazas y logs, dilo explícitamente."
+  },
+  "en": {
+   "title": "Most frequent error traces with their correlated logs and the most likely cause",
+   "prompt": "Take the 5 most frequent error traces of the last 24 hours and show for each the correlated error logs and the most likely cause. If there is no correlation between traces and logs, say so explicitly."
+  },
+  "pt": {
+   "title": "Traces com erro mais frequentes com os seus logs correlacionados e a causa mais provável",
+   "prompt": "Toma os 5 traces com erro mais frequentes das últimas 24 horas e mostra, para cada um, os logs de erro correlacionados e a causa mais provável. Se não houver correlação entre traces e logs, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "tl-06",
+  "area": "tl",
+  "tags": [
+   "traces",
+   "logs"
+  ],
+  "sensitive": true,
+  "requires": [
+   "Trazas distribuidas",
+   "Logs en Grail"
+  ],
+  "es": {
+   "title": "Momento con más errores de las últimas 24 horas y qué lo provocó, con trazas y logs",
+   "prompt": "Identifica el momento con más errores en las últimas 24 horas y explica con trazas y logs qué lo provocó: servicio, operación y mensaje de error principal. Separa 'Observado' de 'Hipótesis'. Si no hubo pico claro, dilo explícitamente."
+  },
+  "en": {
+   "title": "The moment with the most errors in the last 24 hours and what caused it, with traces and logs",
+   "prompt": "Identify the moment with the most errors in the last 24 hours and explain with traces and logs what caused it: service, operation and main error message. Separate 'Observed' from 'Hypothesis'. If there was no clear peak, say so explicitly."
+  },
+  "pt": {
+   "title": "O momento com mais erros nas últimas 24 horas e o que o provocou, com traces e logs",
+   "prompt": "Identifica o momento com mais erros nas últimas 24 horas e explica com traces e logs o que o provocou: serviço, operação e mensagem de erro principal. Separa 'Observado' de 'Hipótese'. Se não houve um pico claro, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "k8s-01",
+  "area": "platform",
+  "tags": [
+   "k8s"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Kubernetes monitoring (Dynatrace Operator o OTel con métricas/eventos K8s)"
+  ],
+  "es": {
+   "title": "Workloads de Kubernetes con más reinicios, OOMKilled o pods pendientes, y qué revisar",
+   "prompt": "En los últimos 7 días, ¿qué 5 workloads de Kubernetes tienen más reinicios de contenedores, OOMKilled o pods pendientes? Indica clúster, namespace, el motivo probable y qué revisaría. Si no hay datos de Kubernetes, dilo explícitamente."
+  },
+  "en": {
+   "title": "Kubernetes workloads with the most restarts, OOMKilled or pending pods, and what to check",
+   "prompt": "In the last 7 days, which 5 Kubernetes workloads have the most container restarts, OOMKilled or pending pods? Give cluster, namespace, the likely reason and what you would check. If there is no Kubernetes data, say so explicitly."
+  },
+  "pt": {
+   "title": "Workloads Kubernetes com mais reinícios, OOMKilled ou pods pendentes, e o que verificar",
+   "prompt": "Nos últimos 7 dias, que 5 workloads de Kubernetes têm mais reinícios de contentores, OOMKilled ou pods pendentes? Indica cluster, namespace, o motivo provável e o que verificarias. Se não houver dados de Kubernetes, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "k8s-03",
+  "area": "platform",
+  "tags": [
+   "k8s"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Kubernetes monitoring"
+  ],
+  "es": {
+   "title": "Nodos de Kubernetes por encima del 85 % de CPU o memoria, con pico y tendencia",
+   "prompt": "En los últimos 7 días, ¿qué nodos de Kubernetes superan el 85% de uso de CPU o memoria? Usa la capacidad asignable del nodo y, si no hay esa métrica, el uso frente a los requests, indicando la base usada. Hasta 5, con pico y tendencia. Si no hay datos de Kubernetes, dilo explícitamente."
+  },
+  "en": {
+   "title": "Kubernetes nodes above 85% CPU or memory, with peak and trend",
+   "prompt": "In the last 7 days, which Kubernetes nodes exceed 85% CPU or memory usage? Use the node's allocatable capacity and, if that metric is missing, usage against requests, stating the basis used. Up to 5, with peak and trend. If there is no Kubernetes data, say so explicitly."
+  },
+  "pt": {
+   "title": "Nós Kubernetes acima de 85% de CPU ou memória, com pico e tendência",
+   "prompt": "Nos últimos 7 dias, que nós de Kubernetes superam 85% de utilização de CPU ou memória? Usa a capacidade alocável do nó e, se essa métrica não existir, a utilização face aos requests, indicando a base usada. Até 5, com pico e tendência. Se não houver dados de Kubernetes, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "k8s-02",
+  "area": "platform",
+  "tags": [
+   "k8s"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Kubernetes monitoring con métricas de requests/limits"
+  ],
+  "es": {
+   "title": "Workloads de Kubernetes con más diferencia entre recursos solicitados (requests) y uso real",
+   "prompt": "En los últimos 14 días, ¿qué 5 workloads de Kubernetes tienen mayor diferencia entre CPU o memoria solicitada (requests) y uso real? Calcula el margen por réplica, separando DaemonSets y Deployments. Verifica unidades y valores razonables. Si hay menos de 5, solo los reales. Sin requests, dilo."
+  },
+  "en": {
+   "title": "Kubernetes workloads with the biggest gap between requested resources (requests) and real usage",
+   "prompt": "In the last 14 days, which 5 Kubernetes workloads have the biggest gap between requested (requests) and actual CPU or memory usage? Calculate the margin per replica, separating DaemonSets and Deployments. Check units and that values are reasonable. If there are fewer than 5, only the real ones. If there are no requests, say so."
+  },
+  "pt": {
+   "title": "Workloads Kubernetes com maior diferença entre recursos pedidos (requests) e uso real",
+   "prompt": "Nos últimos 14 dias, que 5 workloads de Kubernetes têm maior diferença entre CPU ou memória pedida (requests) e uso real? Calcula a margem por réplica, separando DaemonSets e Deployments. Verifica unidades e valores razoáveis. Se houver menos de 5, só os reais. Sem requests, di-lo."
+  }
+ },
+ {
+  "id": "adm-01",
+  "area": "platform",
+  "tags": [
+   "hosts"
+  ],
+  "sensitive": false,
+  "requires": [
+   "OneAgent",
+   "Permisos de lectura de entidades"
+  ],
+  "es": {
+   "title": "Hosts y procesos con monitorización incompleta: sin deep monitoring, OneAgent antiguo o sin datos",
+   "prompt": "Ahora mismo, ¿qué hosts o procesos tienen monitorización incompleta (solo infraestructura, sin deep monitoring, OneAgent desactualizado o sin datos en las últimas 24 h)? Top 10 priorizado por criticidad. Si no puedes determinarlo, dilo explícitamente."
+  },
+  "en": {
+   "title": "Hosts and processes with incomplete monitoring: no deep monitoring, outdated OneAgent or no data",
+   "prompt": "Right now, which hosts or processes have incomplete monitoring (infrastructure only, no deep monitoring, outdated OneAgent or no data in the last 24 h)? Top 10 prioritized by criticality. If you cannot determine it, say so explicitly."
+  },
+  "pt": {
+   "title": "Hosts e processos com monitorização incompleta: sem deep monitoring, OneAgent desatualizado ou sem dados",
+   "prompt": "Neste momento, que hosts ou processos têm monitorização incompleta (só infraestrutura, sem deep monitoring, OneAgent desatualizado ou sem dados nas últimas 24 h)? Top 10 priorizado por criticidade. Se não puderes determinar, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "inf-01",
+  "area": "infra",
+  "tags": [
+   "hosts"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Host monitoring (OneAgent o OTel hostmetrics)"
+  ],
+  "es": {
+   "title": "Hosts con más problemas agrupados por patrón: CPU, memoria, disco, reinicios o pérdida de datos",
+   "prompt": "En los últimos 7 días, ¿qué hosts han tenido más problemas (CPU, memoria, disco, reinicios o pérdida de datos)? Agrupa los que comparten el mismo problema y patrón: hasta 5 grupos, con nº de hosts y motivo probable. Si no hay datos de hosts, dilo explícitamente."
+  },
+  "en": {
+   "title": "Hosts with the most problems grouped by pattern: CPU, memory, disk, restarts or data loss",
+   "prompt": "In the last 7 days, which hosts have had the most problems (CPU, memory, disk, restarts or data loss)? Group those sharing the same problem and pattern: up to 5 groups, with number of hosts and likely reason. If there is no host data, say so explicitly."
+  },
+  "pt": {
+   "title": "Hosts com mais problemas agrupados por padrão: CPU, memória, disco, reinícios ou perda de dados",
+   "prompt": "Nos últimos 7 dias, que hosts tiveram mais problemas (CPU, memória, disco, reinícios ou perda de dados)? Agrupa os que partilham o mesmo problema e padrão: até 5 grupos, com nº de hosts e motivo provável. Se não houver dados de hosts, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "inf-02",
+  "area": "infra",
+  "tags": [
+   "hosts"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Host y process monitoring"
+  ],
+  "es": {
+   "title": "Hosts con mayor consumo de CPU (media y pico) y procesos que lo explican",
+   "prompt": "En los últimos 7 días, ¿qué 5 hosts tienen mayor consumo de CPU (media y pico) y qué procesos lo explican? Indica si es sostenido o puntual y qué haría. Si no hay datos de hosts, dilo explícitamente."
+  },
+  "en": {
+   "title": "Hosts with the highest CPU consumption (average and peak) and the processes behind it",
+   "prompt": "In the last 7 days, which 5 hosts have the highest CPU consumption (average and peak) and which processes explain it? Say whether it is sustained or occasional and what you would do. If there is no host data, say so explicitly."
+  },
+  "pt": {
+   "title": "Hosts com maior consumo de CPU (média e pico) e os processos que o explicam",
+   "prompt": "Nos últimos 7 dias, que 5 hosts têm maior consumo de CPU (média e pico) e que processos o explicam? Indica se é sustentado ou pontual e o que farias. Se não houver dados de hosts, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "inf-03",
+  "area": "infra",
+  "tags": [
+   "hosts"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Host y process monitoring"
+  ],
+  "es": {
+   "title": "Hosts con mayor uso de memoria y procesos responsables, con indicio de posible fuga",
+   "prompt": "En los últimos 7 días, ¿qué 5 hosts tienen mayor uso de memoria (media y pico) y qué procesos la consumen? Indica si crece de forma continua (posible fuga) y qué haría. Si no hay datos de hosts, dilo explícitamente."
+  },
+  "en": {
+   "title": "Hosts with the highest memory usage and the processes responsible, with signs of a possible leak",
+   "prompt": "In the last 7 days, which 5 hosts have the highest memory usage (average and peak) and which processes consume it? Say whether it grows continuously (possible leak) and what you would do. If there is no host data, say so explicitly."
+  },
+  "pt": {
+   "title": "Hosts com maior uso de memória e processos responsáveis, com indício de possível fuga",
+   "prompt": "Nos últimos 7 dias, que 5 hosts têm maior uso de memória (média e pico) e que processos a consomem? Indica se cresce de forma contínua (possível fuga) e o que farias. Se não houver dados de hosts, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "inf-04",
+  "area": "infra",
+  "tags": [
+   "hosts"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Host monitoring con métricas de disco"
+  ],
+  "es": {
+   "title": "Discos y volúmenes más llenos o que más crecen, con estimación de días hasta llenarse",
+   "prompt": "En los últimos 14 días, ¿qué 5 discos o volúmenes están más llenos o crecen más rápido? Excluye sistemas de archivos temporales o de solo lectura. Estima en cuántos días se llenarían y qué haría. Si no hay datos de disco, dilo explícitamente."
+  },
+  "en": {
+   "title": "Disks and volumes that are fullest or growing fastest, with estimated days until full",
+   "prompt": "In the last 14 days, which 5 disks or volumes are fullest or growing fastest? Exclude temporary or read-only file systems. Estimate in how many days they would fill up and what you would do. If there is no disk data, say so explicitly."
+  },
+  "pt": {
+   "title": "Discos e volumes mais cheios ou que mais crescem, com estimativa de dias até encherem",
+   "prompt": "Nos últimos 14 dias, que 5 discos ou volumes estão mais cheios ou crescem mais depressa? Exclui sistemas de ficheiros temporários ou só de leitura. Estima em quantos dias encheriam e o que farias. Se não houver dados de disco, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "inf-05",
+  "area": "infra",
+  "tags": [
+   "net"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Extensión de dispositivos de red (SNMP) o monitores de red sintéticos"
+  ],
+  "es": {
+   "title": "Routers, switches, firewalls e interfaces con más errores, descartes o saturación de ancho de banda",
+   "prompt": "En los últimos 7 días, ¿qué 5 dispositivos de red (routers, switches, firewalls) o interfaces tienen más errores, descartes de paquetes o saturación de ancho de banda? Indica el motivo probable. Si no hay monitorización de dispositivos de red, dilo explícitamente."
+  },
+  "en": {
+   "title": "Routers, switches, firewalls and interfaces with the most errors, drops or bandwidth saturation",
+   "prompt": "In the last 7 days, which 5 network devices (routers, switches, firewalls) or interfaces have the most errors, packet drops or bandwidth saturation? Give the likely reason. If there is no network device monitoring, say so explicitly."
+  },
+  "pt": {
+   "title": "Routers, switches, firewalls e interfaces com mais erros, perdas ou saturação de largura de banda",
+   "prompt": "Nos últimos 7 dias, que 5 dispositivos de rede (routers, switches, firewalls) ou interfaces têm mais erros, perdas de pacotes ou saturação de largura de banda? Indica o motivo provável. Se não houver monitorização de dispositivos de rede, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "cld-02",
+  "area": "cloud",
+  "tags": [
+   "cloud"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Integración cloud (AWS, Azure o GCP)"
+  ],
+  "es": {
+   "title": "Recursos cloud con más errores, throttling o reinicios: instancias, BD gestionadas, balanceadores y colas",
+   "prompt": "En los últimos 7 días, ¿qué 5 recursos cloud (instancias, BD gestionadas, balanceadores, colas) tienen más errores, throttling o reinicios según sus métricas? Indica servicio, región y causa probable. Separa 'Observado' de 'Hipótesis'. Si solo hay señales indirectas o no hay datos cloud, dilo."
+  },
+  "en": {
+   "title": "Cloud resources with the most errors, throttling or restarts: instances, managed DBs, load balancers and queues",
+   "prompt": "In the last 7 days, which 5 cloud resources (instances, managed DBs, load balancers, queues) have the most errors, throttling or restarts according to their metrics? Give service, region and likely cause. Separate 'Observed' from 'Hypothesis'. If there are only indirect signals or no cloud data, say so."
+  },
+  "pt": {
+   "title": "Recursos cloud com mais erros, throttling ou reinícios: instâncias, BD geridas, balanceadores e filas",
+   "prompt": "Nos últimos 7 dias, que 5 recursos cloud (instâncias, BD geridas, balanceadores, filas) têm mais erros, throttling ou reinícios segundo as suas métricas? Indica serviço, região e causa provável. Separa 'Observado' de 'Hipótese'. Se só houver sinais indiretos ou não houver dados cloud, di-lo."
+  }
+ },
+ {
+  "id": "cld-03",
+  "area": "cloud",
+  "tags": [
+   "cloud"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Monitorización serverless (Lambda, Azure Functions o Cloud Functions)"
+  ],
+  "es": {
+   "title": "Funciones serverless con más errores, timeouts o arranques en frío, con duración media",
+   "prompt": "En los últimos 7 días, ¿qué 5 funciones serverless (Lambda, Azure Functions, Cloud Functions) tienen más errores, timeouts o cold starts? Indica duración media y una mejora. Si no hay funciones serverless monitorizadas, dilo explícitamente."
+  },
+  "en": {
+   "title": "Serverless functions with the most errors, timeouts or cold starts, with average duration",
+   "prompt": "In the last 7 days, which 5 serverless functions (Lambda, Azure Functions, Cloud Functions) have the most errors, timeouts or cold starts? Give average duration and one improvement. If there are no monitored serverless functions, say so explicitly."
+  },
+  "pt": {
+   "title": "Funções serverless com mais erros, timeouts ou arranques a frio, com duração média",
+   "prompt": "Nos últimos 7 dias, que 5 funções serverless (Lambda, Azure Functions, Cloud Functions) têm mais erros, timeouts ou cold starts? Indica a duração média e uma melhoria. Se não houver funções serverless monitorizadas, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "cld-05",
+  "area": "cloud",
+  "tags": [
+   "cloud"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Integración cloud con métricas de servicios gestionados"
+  ],
+  "es": {
+   "title": "Recursos cloud cerca de sus límites de CPU, IOPS, conexiones, almacenamiento, throttling o cuotas",
+   "prompt": "En los últimos 7 días, ¿qué recursos cloud están cerca de sus límites (CPU, IOPS, conexiones de BD, almacenamiento, throttling, cuotas)? Hasta 5, sin repetir ni incluir hosts que no sean cloud. Indica el pico y, si crece, en cuántos días se agotaría. Si no hay datos cloud, dilo explícitamente."
+  },
+  "en": {
+   "title": "Cloud resources near their limits: CPU, IOPS, connections, storage, throttling or quotas",
+   "prompt": "In the last 7 days, which cloud resources are close to their limits (CPU, IOPS, DB connections, storage, throttling, quotas)? Up to 5, no repeats and no non-cloud hosts. Give the peak and, if it grows, in how many days it would run out. If there is no cloud data, say so explicitly."
+  },
+  "pt": {
+   "title": "Recursos cloud perto dos seus limites: CPU, IOPS, ligações, armazenamento, throttling ou quotas",
+   "prompt": "Nos últimos 7 dias, que recursos cloud estão perto dos seus limites (CPU, IOPS, ligações de BD, armazenamento, throttling, quotas)? Até 5, sem repetir nem incluir hosts que não sejam cloud. Indica o pico e, se cresce, em quantos dias se esgotaria. Se não houver dados cloud, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "cld-06",
+  "area": "cloud",
+  "tags": [
+   "cloud"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Integración cloud con inventario y métricas"
+  ],
+  "es": {
+   "title": "Recursos cloud ociosos o sobredimensionados según métricas reales: qué apagar o redimensionar",
+   "prompt": "En los últimos 14 días, ¿qué recursos cloud están ociosos o sobredimensionados según métricas reales (CPU mínima, volúmenes sin adjuntar, balanceadores o NAT sin tráfico)? No lo deduzcas por el nombre. Indica qué apagar o redimensionar. Separa 'Observado' de 'Hipótesis'. Si no hay datos cloud, dilo."
+  },
+  "en": {
+   "title": "Idle or oversized cloud resources based on real metrics: what to shut down or resize",
+   "prompt": "In the last 14 days, which cloud resources are idle or oversized according to real metrics (minimum CPU, unattached volumes, load balancers or NAT without traffic)? Do not infer it from the name. Say what to shut down or resize. Separate 'Observed' from 'Hypothesis'. If there is no cloud data, say so."
+  },
+  "pt": {
+   "title": "Recursos cloud inativos ou sobredimensionados segundo métricas reais: o que desligar ou redimensionar",
+   "prompt": "Nos últimos 14 dias, que recursos cloud estão inativos ou sobredimensionados segundo métricas reais (CPU mínima, volumes sem anexar, balanceadores ou NAT sem tráfego)? Não o deduzas pelo nome. Indica o que desligar ou redimensionar. Separa 'Observado' de 'Hipótese'. Se não houver dados cloud, di-lo."
+  }
+ },
+ {
+  "id": "dba-01",
+  "area": "db",
+  "tags": [
+   "dbm"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Trazas con spans de base de datos (OneAgent u OpenTelemetry)"
+  ],
+  "es": {
+   "title": "Sentencias de base de datos con más tiempo total (duración × llamadas) y cómo mejorarlas",
+   "prompt": "En los últimos 7 días, ¿cuáles son las 5 sentencias de BD con más tiempo total (duración × llamadas)? Excluye las que no tengan duración o sean de inicialización de conexión. Indica servicio, base de datos y una mejora probable. Si hay menos de 5, solo las reales. Si no hay datos de BD, dilo."
+  },
+  "en": {
+   "title": "Database statements with the most total time (duration × calls) and how to improve them",
+   "prompt": "In the last 7 days, which are the 5 DB statements with the most total time (duration × calls)? Exclude those without duration or connection initialization ones. Give service, database and a likely improvement. If there are fewer than 5, only the real ones. If there is no DB data, say so."
+  },
+  "pt": {
+   "title": "Instruções de base de dados com mais tempo total (duração × chamadas) e como melhorá-las",
+   "prompt": "Nos últimos 7 dias, quais são as 5 instruções de BD com mais tempo total (duração × chamadas)? Exclui as sem duração ou de inicialização de ligação. Indica serviço, base de dados e uma melhoria provável. Se houver menos de 5, só as reais. Se não houver dados de BD, di-lo."
+  }
+ },
+ {
+  "id": "dba-02",
+  "area": "db",
+  "tags": [
+   "dbm",
+   "traces"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Trazas con spans de base de datos",
+   "Logs (opcional)"
+  ],
+  "es": {
+   "title": "Bases de datos o sentencias con más errores: timeouts, deadlocks y conexiones rechazadas",
+   "prompt": "En los últimos 7 días, ¿qué 5 bases de datos o sentencias generan más errores (timeouts, deadlocks, conexiones rechazadas)? Indica servicios afectados y qué revisaría. Si no hay spans de BD, usa las excepciones de spans y los logs y dilo. Si no hay errores de BD, dilo explícitamente."
+  },
+  "en": {
+   "title": "Databases or statements with the most errors: timeouts, deadlocks and refused connections",
+   "prompt": "In the last 7 days, which 5 databases or statements generate the most errors (timeouts, deadlocks, refused connections)? Give affected services and what you would check. If there are no DB spans, use span exceptions and logs and say so. If there are no DB errors, say so explicitly."
+  },
+  "pt": {
+   "title": "Bases de dados ou instruções com mais erros: timeouts, deadlocks e ligações recusadas",
+   "prompt": "Nos últimos 7 dias, que 5 bases de dados ou instruções geram mais erros (timeouts, deadlocks, ligações recusadas)? Indica serviços afetados e o que verificarias. Se não houver spans de BD, usa as exceções dos spans e os logs e di-lo. Se não houver erros de BD, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "dba-03",
+  "area": "db",
+  "tags": [
+   "hosts"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Extensiones de bases de datos (SQL Server, Oracle, PostgreSQL…) o host monitoring de los servidores de BD"
+  ],
+  "es": {
+   "title": "Servidores de base de datos con más presión de CPU, memoria, sesiones o disco",
+   "prompt": "En los últimos 7 días, ¿qué 5 servidores de base de datos tienen más presión de CPU, memoria, sesiones o disco? Indica pico y tendencia. Si no hay extensiones de base de datos o métricas de hosts de BD, dilo explícitamente."
+  },
+  "en": {
+   "title": "Database servers under the most CPU, memory, session or disk pressure",
+   "prompt": "In the last 7 days, which 5 database servers are under the most CPU, memory, session or disk pressure? Give peak and trend. If there are no database extensions or DB host metrics, say so explicitly."
+  },
+  "pt": {
+   "title": "Servidores de base de dados com mais pressão de CPU, memória, sessões ou disco",
+   "prompt": "Nos últimos 7 dias, que 5 servidores de base de dados têm mais pressão de CPU, memória, sessões ou disco? Indica pico e tendência. Se não houver extensões de base de dados ou métricas de hosts de BD, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "sec-01",
+  "area": "sec",
+  "tags": [
+   "vuln"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Runtime Vulnerability Analytics (Application Security)"
+  ],
+  "es": {
+   "title": "Vulnerabilidades críticas y altas abiertas, priorizadas por exposición pública y código en uso",
+   "prompt": "¿Qué vulnerabilidades críticas o altas están abiertas ahora? Prioriza por exposición pública, código vulnerable en uso y acceso a datos. Top 5 con entidad afectada y acción recomendada. Si no hay datos de vulnerabilidades, dilo explícitamente."
+  },
+  "en": {
+   "title": "Open critical and high vulnerabilities, prioritized by public exposure and code in use",
+   "prompt": "Which critical or high vulnerabilities are open right now? Prioritize by public exposure, vulnerable code in use and data access. Top 5 with affected entity and recommended action. If there is no vulnerability data, say so explicitly."
+  },
+  "pt": {
+   "title": "Vulnerabilidades críticas e altas abertas, priorizadas por exposição pública e código em uso",
+   "prompt": "Que vulnerabilidades críticas ou altas estão abertas agora? Prioriza por exposição pública, código vulnerável em uso e acesso a dados. Top 5 com entidade afetada e ação recomendada. Se não houver dados de vulnerabilidades, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "sec-02",
+  "area": "sec",
+  "tags": [
+   "rap"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Runtime Application Protection"
+  ],
+  "es": {
+   "title": "Intentos de ataque detectados (SQL, JNDI, comandos), si se bloquearon y qué hacer",
+   "prompt": "En los últimos 7 días, ¿qué intentos de ataque se detectaron (inyección SQL, JNDI, comandos)? Dame un top 5 por servicio afectado, si se bloquearon y qué haría. Si no hay ataques registrados o el módulo no está activo, dilo explícitamente."
+  },
+  "en": {
+   "title": "Detected attack attempts (SQL, JNDI, commands), whether they were blocked and what to do",
+   "prompt": "In the last 7 days, which attack attempts were detected (SQL injection, JNDI, commands)? Give me a top 5 by affected service, whether they were blocked and what you would do. If no attacks were recorded or the module is not active, say so explicitly."
+  },
+  "pt": {
+   "title": "Tentativas de ataque detetadas (SQL, JNDI, comandos), se foram bloqueadas e o que fazer",
+   "prompt": "Nos últimos 7 dias, que tentativas de ataque foram detetadas (injeção SQL, JNDI, comandos)? Dá-me um top 5 por serviço afetado, se foram bloqueadas e o que farias. Se não houver ataques registados ou o módulo não estiver ativo, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "sec-03",
+  "area": "sec",
+  "tags": [
+   "logs"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Logs en Grail (incluidos logs de acceso o seguridad)"
+  ],
+  "es": {
+   "title": "Patrones sospechosos en logs: fallos de login repetidos, accesos denegados y errores de certificado",
+   "prompt": "En los últimos 7 días, ¿qué patrones sospechosos aparecen en los logs (fallos de login repetidos, accesos denegados, errores de certificado)? Agrúpalos por origen (host, servicio o IP) con frecuencia. Si no hay origen identificable o hay menos de 5 patrones, dilo explícitamente."
+  },
+  "en": {
+   "title": "Suspicious patterns in logs: repeated login failures, denied access and certificate errors",
+   "prompt": "In the last 7 days, which suspicious patterns appear in the logs (repeated login failures, denied access, certificate errors)? Group them by origin (host, service or IP) with frequency. If there is no identifiable origin or fewer than 5 patterns, say so explicitly."
+  },
+  "pt": {
+   "title": "Padrões suspeitos nos logs: falhas de login repetidas, acessos negados e erros de certificado",
+   "prompt": "Nos últimos 7 dias, que padrões suspeitos aparecem nos logs (falhas de login repetidas, acessos negados, erros de certificado)? Agrupa-os por origem (host, serviço ou IP) com frequência. Se não houver origem identificável ou houver menos de 5 padrões, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "cld-04",
+  "area": "sec",
+  "tags": [
+   "cloud"
+  ],
+  "sensitive": true,
+  "requires": [
+   "Integración cloud con inventario de recursos y reglas de red"
+  ],
+  "es": {
+   "title": "Recursos cloud expuestos a internet: firewalls abiertos, almacenamiento público y BD accesibles",
+   "prompt": "¿Qué recursos cloud están expuestos a internet (security groups o firewalls abiertos, almacenamiento público, bases de datos accesibles)? Top 5 por riesgo y qué restringiría primero. Si no hay datos de recursos cloud, dilo explícitamente."
+  },
+  "en": {
+   "title": "Cloud resources exposed to the internet: open firewalls, public storage and reachable databases",
+   "prompt": "Which cloud resources are exposed to the internet (open security groups or firewalls, public storage, reachable databases)? Top 5 by risk and what you would restrict first. If there is no cloud resource data, say so explicitly."
+  },
+  "pt": {
+   "title": "Recursos cloud expostos à internet: firewalls abertas, armazenamento público e BD acessíveis",
+   "prompt": "Que recursos cloud estão expostos à internet (security groups ou firewalls abertos, armazenamento público, bases de dados acessíveis)? Top 5 por risco e o que restringirias primeiro. Se não houver dados de recursos cloud, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "dx-01",
+  "area": "dx",
+  "tags": [
+   "rum"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Real User Monitoring (web o móvil)"
+  ],
+  "es": {
+   "title": "Páginas o acciones de usuario con peor experiencia: Core Web Vitals y errores JavaScript",
+   "prompt": "En los últimos 7 días, ¿qué 5 páginas o acciones de usuario tienen peor experiencia? Prioriza por usuarios afectados, Core Web Vitals y errores JavaScript. Indica la causa probable. Si no hay datos RUM, dilo explícitamente."
+  },
+  "en": {
+   "title": "Pages or user actions with the worst experience: Core Web Vitals and JavaScript errors",
+   "prompt": "In the last 7 days, which 5 pages or user actions have the worst experience? Prioritize by affected users, Core Web Vitals and JavaScript errors. Give the likely cause. If there is no RUM data, say so explicitly."
+  },
+  "pt": {
+   "title": "Páginas ou ações de utilizador com pior experiência: Core Web Vitals e erros JavaScript",
+   "prompt": "Nos últimos 7 dias, que 5 páginas ou ações de utilizador têm pior experiência? Prioriza por utilizadores afetados, Core Web Vitals e erros JavaScript. Indica a causa provável. Se não houver dados RUM, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "dx-02",
+  "area": "dx",
+  "tags": [
+   "synth"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Synthetic Monitoring"
+  ],
+  "es": {
+   "title": "Monitores sintéticos con peor disponibilidad: ubicación, paso que falla y si coincide con un problema real",
+   "prompt": "En los últimos 7 días, ¿qué 5 monitores sintéticos tienen peor disponibilidad? Indica ubicación, paso que falla y si el fallo coincide con un problema real. Si no hay monitores sintéticos, dilo explícitamente."
+  },
+  "en": {
+   "title": "Synthetic monitors with the worst availability: location, failing step and whether it matches a real problem",
+   "prompt": "In the last 7 days, which 5 synthetic monitors have the worst availability? Give location, failing step and whether the failure coincides with a real problem. If there are no synthetic monitors, say so explicitly."
+  },
+  "pt": {
+   "title": "Monitores sintéticos com pior disponibilidade: localização, passo que falha e se coincide com um problema real",
+   "prompt": "Nos últimos 7 dias, que 5 monitores sintéticos têm pior disponibilidade? Indica localização, passo que falha e se a falha coincide com um problema real. Se não houver monitores sintéticos, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "dx-03",
+  "area": "dx",
+  "tags": [
+   "rum"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Real User Monitoring"
+  ],
+  "es": {
+   "title": "Navegadores y tipos de dispositivo con peor tiempo de carga o más errores, con usuarios afectados",
+   "prompt": "En los últimos 7 días, ¿qué navegadores y tipos de dispositivo con al menos 100 sesiones tienen peor tiempo de carga o más errores? Top 5 con usuarios afectados. Verifica las unidades de tiempo y que los valores sean razonables. Si no hay datos RUM, dilo explícitamente."
+  },
+  "en": {
+   "title": "Browsers and device types with the worst load time or most errors, with affected users",
+   "prompt": "In the last 7 days, which browsers and device types with at least 100 sessions have the worst load time or most errors? Top 5 with affected users. Check the time units and that values are reasonable. If there is no RUM data, say so explicitly."
+  },
+  "pt": {
+   "title": "Browsers e tipos de dispositivo com pior tempo de carregamento ou mais erros, com utilizadores afetados",
+   "prompt": "Nos últimos 7 dias, que browsers e tipos de dispositivo com pelo menos 100 sessões têm pior tempo de carregamento ou mais erros? Top 5 com utilizadores afetados. Verifica as unidades de tempo e que os valores são razoáveis. Se não houver dados RUM, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "dx-04",
+  "area": "dx",
+  "tags": [
+   "rum"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Real User Monitoring"
+  ],
+  "es": {
+   "title": "Países con peor tiempo de carga o más errores, con usuarios afectados",
+   "prompt": "En los últimos 7 días, ¿qué 5 países con al menos 100 sesiones tienen peor tiempo de carga o más errores? Indica usuarios afectados. Verifica las unidades de tiempo y que los valores sean razonables. Si hay menos de 5, devuelve solo los reales. Si no hay datos RUM, dilo explícitamente."
+  },
+  "en": {
+   "title": "Countries with the worst load time or most errors, with affected users",
+   "prompt": "In the last 7 days, which 5 countries with at least 100 sessions have the worst load time or most errors? Give affected users. Check the time units and that values are reasonable. If there are fewer than 5, return only the real ones. If there is no RUM data, say so explicitly."
+  },
+  "pt": {
+   "title": "Países com pior tempo de carregamento ou mais erros, com utilizadores afetados",
+   "prompt": "Nos últimos 7 dias, que 5 países com pelo menos 100 sessões têm pior tempo de carregamento ou mais erros? Indica utilizadores afetados. Verifica as unidades de tempo e que os valores são razoáveis. Se houver menos de 5, devolve só os reais. Se não houver dados RUM, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "exec-01",
+  "area": "biz",
+  "tags": [
+   "problems"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Dynatrace Intelligence (problemas)",
+   "30 días de historial"
+  ],
+  "es": {
+   "title": "Resumen ejecutivo de 30 días para dirección: problemas, los 3 de mayor impacto, tendencia y recomendaciones",
+   "prompt": "Haz un resumen ejecutivo de los últimos 30 días: nº de problemas, los 3 de mayor impacto, tendencia de estabilidad y 3 recomendaciones. Sin jerga técnica. Si faltan datos para alguna parte, dilo explícitamente."
+  },
+  "en": {
+   "title": "30-day executive summary for management: problems, top 3 by impact, trend and recommendations",
+   "prompt": "Write an executive summary of the last 30 days: number of problems, the 3 with the highest impact, stability trend and 3 recommendations. No technical jargon. If data is missing for any part, say so explicitly."
+  },
+  "pt": {
+   "title": "Resumo executivo de 30 dias para a direção: problemas, top 3 por impacto, tendência e recomendações",
+   "prompt": "Faz um resumo executivo dos últimos 30 dias: nº de problemas, os 3 de maior impacto, tendência de estabilidade e 3 recomendações. Sem jargão técnico. Se faltarem dados para alguma parte, di-lo explicitamente."
+  }
+ },
+ {
+  "id": "biz-01",
+  "area": "biz",
+  "tags": [
+   "problems",
+   "rum"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Dynatrace Intelligence (problemas)",
+   "RUM o trazas para estimar impacto"
+  ],
+  "es": {
+   "title": "Problemas que afectaron a más usuarios según RUM, explicados en lenguaje de negocio",
+   "prompt": "En los últimos 7 días, ¿qué problemas afectaron a más usuarios? Calcula el impacto con RUM (usuarios y sesiones con error), no solo con el campo de problemas. Top 5 en lenguaje no técnico, con duración y servicio de negocio. Si no hay RUM ni impacto registrado, dilo y ordénalos por duración."
+  },
+  "en": {
+   "title": "Problems that affected the most users according to RUM, explained in business language",
+   "prompt": "In the last 7 days, which problems affected the most users? Calculate the impact with RUM (users and sessions with errors), not just the problem field. Top 5 in non-technical language, with duration and business service. If there is no RUM or recorded impact, say so and sort them by duration."
+  },
+  "pt": {
+   "title": "Problemas que afetaram mais utilizadores segundo RUM, explicados em linguagem de negócio",
+   "prompt": "Nos últimos 7 dias, que problemas afetaram mais utilizadores? Calcula o impacto com RUM (utilizadores e sessões com erro), não só com o campo de problemas. Top 5 em linguagem não técnica, com duração e serviço de negócio. Se não houver RUM nem impacto registado, di-lo e ordena-os por duração."
+  }
+ },
+ {
+  "id": "exec-03",
+  "area": "biz",
+  "tags": [
+   "problems"
+  ],
+  "sensitive": false,
+  "requires": [
+   "Dynatrace Intelligence (problemas)"
+  ],
+  "es": {
+   "title": "Duración media y máxima de los problemas y servicios que concentran más tiempo de incidencia",
+   "prompt": "En los últimos 30 días, ¿cuál es la duración media y máxima de los problemas y qué 5 servicios concentran más tiempo de incidencia? Incluye una recomendación para reducirlo. Si no hay datos, dilo explícitamente."
+  },
+  "en": {
+   "title": "Average and maximum problem duration and the services that concentrate the most incident time",
+   "prompt": "In the last 30 days, what are the average and maximum duration of problems and which 5 services concentrate the most incident time? Include a recommendation to reduce it. If there is no data, say so explicitly."
+  },
+  "pt": {
+   "title": "Duração média e máxima dos problemas e serviços que concentram mais tempo de incidente",
+   "prompt": "Nos últimos 30 dias, qual é a duração média e máxima dos problemas e que 5 serviços concentram mais tempo de incidente? Inclui uma recomendação para o reduzir. Se não houver dados, di-lo explicitamente."
+  }
+ }
+]

@@ -1,0 +1,112 @@
+[
+ {
+  "id": "xmas",
+  "icon": "tree",
+  "ids": [
+   "nav-02",
+   "nav-03",
+   "nav-01",
+   "nav-04",
+   "nav-06"
+  ]
+ },
+ {
+  "id": "sre",
+  "icon": "pulse",
+  "ids": [
+   "sre-01",
+   "sre-02",
+   "sre-03"
+  ]
+ },
+ {
+  "id": "dev",
+  "icon": "code",
+  "ids": [
+   "dev-01",
+   "dev-02",
+   "dev-03"
+  ]
+ },
+ {
+  "id": "tl",
+  "icon": "search",
+  "ids": [
+   "tl-01",
+   "tl-02",
+   "tl-03",
+   "tl-04",
+   "tl-05",
+   "tl-06"
+  ]
+ },
+ {
+  "id": "platform",
+  "icon": "boxes",
+  "ids": [
+   "k8s-01",
+   "k8s-03",
+   "k8s-02",
+   "adm-01"
+  ]
+ },
+ {
+  "id": "infra",
+  "icon": "server",
+  "ids": [
+   "inf-01",
+   "inf-02",
+   "inf-03",
+   "inf-04",
+   "inf-05"
+  ]
+ },
+ {
+  "id": "cloud",
+  "icon": "cloud",
+  "ids": [
+   "cld-02",
+   "cld-03",
+   "cld-05",
+   "cld-06"
+  ]
+ },
+ {
+  "id": "db",
+  "icon": "db",
+  "ids": [
+   "dba-01",
+   "dba-02",
+   "dba-03"
+  ]
+ },
+ {
+  "id": "sec",
+  "icon": "lock",
+  "ids": [
+   "sec-01",
+   "sec-02",
+   "sec-03",
+   "cld-04"
+  ]
+ },
+ {
+  "id": "dx",
+  "icon": "eye",
+  "ids": [
+   "dx-01",
+   "dx-02",
+   "dx-03",
+   "dx-04"
+  ]
+ },
+ {
+  "id": "biz",
+  "icon": "chart",
+  "ids": [
+   "exec-01",
+   "biz-01",
+   "exec-03"
+  ]
+ }
+]

@@ -1,0 +1,13 @@
+# Salidas generadas (la página incrusta la fuente de marca)
+dist/
+*.pdf
+
+# Listas de clientes: no se publican
+tenants.txt
+!tenants.example.txt
+
+# Python y sistema
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

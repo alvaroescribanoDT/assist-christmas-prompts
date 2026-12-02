@@ -1,0 +1,4 @@
+# Un tenant por línea: «id» o «id, Nombre del cliente». Las líneas con # son comentarios.
+# El nombre solo se usa en la portada, el paso 1 y el nombre del archivo.
+abc12345, Cliente de ejemplo
+xyz98765

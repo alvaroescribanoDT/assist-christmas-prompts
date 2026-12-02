@@ -1,0 +1,3 @@
+# Solo para generar PDF por línea de comandos y para la prueba de paridad JS/Python.
+# Después: python -m playwright install chromium
+playwright>=1.40

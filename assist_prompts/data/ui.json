@@ -1,0 +1,602 @@
+{
+ "es": {
+  "lang": "Idioma",
+  "kicker": "Navidad 2026",
+  "areas_nav": "↑ Áreas",
+  "hero_title": "Que una caída no te arruine la Navidad",
+  "hero_sub": "Dynatrace Assist es el compañero que se queda de guardia para que tú no tengas que hacerlo. Un click lo abre con la pregunta correcta ya hecha.",
+  "tenant_label": "Tu Tenant ID",
+  "tenant_ph": "abc12345",
+  "tenant_hint": "Es la parte inicial de tu URL: abc12345.apps.dynatrace.com. También vale pegar la URL completa.",
+  "tenant_ok": "Los enlaces se abrirán en",
+  "tenant_bad": "No reconozco ese Tenant ID. Prueba con el formato abc12345.",
+  "tenant_first": "Escribe primero tu Tenant ID",
+  "cta_start": "Ver los prompts de Navidad",
+  "cta_how": "Cómo funciona",
+  "bubble": "¿Qué podría fallar durante las fiestas y cómo lo evitamos?",
+  "story_kicker": "Una Navidad tranquila",
+  "story_title": "La mejor guardia es la que casi no notas",
+  "story_intro": "Cada año pasa igual, la mesa puesta, la familia riendo… y el móvil que vibra. Este año no se va a arruinar tu cena: Dynatrace Assist te va a ayudar a tener un entorno a prueba de fallos mientras tú pasas tiempo en familia.",
+  "acts": [
+   {
+    "when": "Antes de las vacaciones",
+    "title": "Prepara",
+    "text": "Pregunta a Assist qué sigue abierto, qué alertas son puro ruido y qué puede dar problemas durante las fiestas. Arregla lo poco que importa y silencia el resto."
+   },
+   {
+    "when": "Nochebuena",
+    "title": "Celebra",
+    "text": "Dynatrace sigue vigilando y Dynatrace Intelligence agrupa los síntomas en un único problema con su causa raíz y tu guardia reducida solo se entera de lo que es real."
+   },
+   {
+    "when": "Al volver",
+    "title": "Ponte al día",
+    "text": "Abre Assist con un solo prompt y recibe la historia de lo que pasó mientras no estabas: problemas, causas y qué mirar primero. Con un café, no con prisas."
+   }
+  ],
+  "story_close": "Assist no sustituye a tu equipo: lee miles de señales, consulta tus datos por ti y responde en lenguaje claro, para que tu tiempo sea para la gente que importa.",
+  "how_title": "Cómo se usa",
+  "steps": [
+   {
+    "t": "Escribe tu Tenant ID",
+    "d": "Los enlaces se personalizan en tu navegador, sin enviar nada a ningún sitio."
+   },
+   {
+    "t": "Elige un prompt",
+    "d": "Empieza por los de Navidad y sigue por tu área: SRE, desarrollo, plataforma, seguridad…"
+   },
+   {
+    "t": "Assist se abre y trabaja",
+    "d": "Se lanza con la pregunta ya escrita y ejecutada. Si te pide iniciar sesión, hazlo y vuelve a pulsar."
+   },
+   {
+    "t": "Continúa la conversación",
+    "d": "Sigue preguntando a Assist hasta validar y mejorar tu entorno: pide más detalle, comprueba lo que arregles y repite."
+   }
+  ],
+  "req_title": "Antes de empezar",
+  "req_sub": "Asegúrate de sacar el máximo partido a Assist.",
+  "agent_title": "Activa el modo agéntico",
+  "agent_text": "Assist debe estar en modo agéntico para ejecutar consultas, encadenar pasos y comprobar sus propios resultados. Actívalo en el chat de Assist antes de lanzar un prompt.",
+  "reqs": [
+   {
+    "t": "Dynatrace Assist disponible",
+    "d": "Ábrelo desde el lanzador de Dynatrace. Si no lo ves, pídeselo al administrador de tu tenant."
+   },
+   {
+    "t": "Permisos de lectura",
+    "d": "Tu usuario debe poder leer datos de Grail (problemas, logs, spans, métricas, eventos) y, para los prompts de seguridad, los datos de seguridad."
+   },
+   {
+    "t": "Las fuentes de datos adecuadas",
+    "d": "Cada prompt indica qué necesita (trazas, logs, Kubernetes, RUM…). Si algo no está activado, Assist lo dice con claridad y no se inventa la respuesta."
+   },
+   {
+    "t": "Solo lectura y coste mínimo",
+    "d": "Los prompts solo leen datos. Pueden consumir consultas DQL y unidades de IA de tu suscripción, pero el coste debería ser mínimo: los prompts están optimizados para consultar solo lo necesario."
+   },
+   {
+    "t": "Tu tenant sigue siendo tuyo",
+    "d": "El Tenant ID solo se usa en tu navegador para construir los enlaces. No se envía ni se guarda en ningún servidor."
+   }
+  ],
+  "xmas_kicker": "Empieza aquí",
+  "xmas_title": "Prepara tu entorno antes de Navidad",
+  "xmas_desc": "Cinco preguntas para dejar las cosas en orden antes de irte: qué sigue abierto, qué es ruido, qué ha empeorado, qué se llenará y qué SLOs proteger.",
+  "areas_title": "Y ahora, por área",
+  "areas_sub": "Los mismos prompts, organizados por quién eres y qué te preocupa.",
+  "area_desc": {
+   "sre": "Qué está roto, qué se repite y qué es ruido.",
+   "dev": "Servicios, endpoints y despliegues que fallan o se ralentizan.",
+   "tl": "Sigue un error desde la traza hasta su log.",
+   "platform": "Workloads, nodos y cobertura de monitorización.",
+   "infra": "Hosts, procesos, discos y red.",
+   "cloud": "Recursos cloud con errores, al límite o sin uso.",
+   "db": "Sentencias, errores y salud de las bases de datos.",
+   "sec": "Vulnerabilidades, ataques y exposición.",
+   "dx": "Qué experiencia viven realmente tus usuarios.",
+   "biz": "Lo importante sin jerga, para dirección y negocio."
+  },
+  "area_title": {
+   "xmas": "Prepara tu entorno antes de Navidad",
+   "sre": "Operaciones y fiabilidad (SRE)",
+   "dev": "Desarrollo y servicios",
+   "tl": "Trazas y logs",
+   "platform": "Kubernetes y plataforma",
+   "infra": "Hosts e infraestructura",
+   "cloud": "Cloud",
+   "db": "Bases de datos",
+   "sec": "Seguridad",
+   "dx": "Experiencia digital",
+   "biz": "Negocio y dirección"
+  },
+  "open": "Abrir en Dynatrace",
+  "copy": "Copiar prompt",
+  "copied": "Copiado",
+  "show": "Ver prompt",
+  "hide": "Ocultar prompt",
+  "sensitive": "Puede mostrar datos sensibles",
+  "needs": "Necesita",
+  "prompts_count": "prompts",
+  "footer_note": "Dynatrace Assist es un sistema de IA. Verifica antes de actuar sobre información importante.",
+  "footer_cost": "Los prompts son de solo lectura. Pueden consumir consultas DQL y unidades de IA de tu suscripción, con un coste mínimo al estar optimizados.",
+  "tags": {
+   "problems": "Problemas",
+   "traces": "Trazas",
+   "logs": "Logs",
+   "k8s": "Kubernetes",
+   "hosts": "Hosts / OneAgent",
+   "rum": "RUM",
+   "synth": "Synthetic",
+   "vuln": "Vulnerability Analytics",
+   "rap": "Application Protection",
+   "cloud": "Cloud (AWS / Azure / GCP)",
+   "dbm": "Spans de BD",
+   "slo": "SLOs",
+   "net": "Dispositivos de red",
+   "deploy": "Eventos de despliegue",
+   "svc": "Métricas de servicio"
+  },
+  "search_ph": "Buscar: disco, Kubernetes, errores…",
+  "filter_btn": "Filtrar por mis datos",
+  "filter_title": "Mostrar solo los prompts que funcionan con lo que tengo:",
+  "clear": "Limpiar",
+  "no_results": "Ningún prompt coincide. Prueba con otras palabras o limpia los filtros.",
+  "results_title": "Resultados",
+  "read_story": "Leer la historia completa",
+  "before_start": "Antes de empezar: pasos y requisitos",
+  "open_short": "Abrir",
+  "acts_short": [
+   "Revisa qué sigue abierto y qué es ruido.",
+   "Dynatrace Intelligence agrupa los síntomas; tu guardia solo oye lo real.",
+   "Un prompt te cuenta qué pasó mientras no estabas."
+  ],
+  "tab_title": {
+   "xmas": "Navidad",
+   "sre": "SRE",
+   "dev": "Desarrollo",
+   "tl": "Trazas y logs",
+   "platform": "Kubernetes",
+   "infra": "Infraestructura",
+   "cloud": "Cloud",
+   "db": "Bases de datos",
+   "sec": "Seguridad",
+   "dx": "Experiencia digital",
+   "biz": "Negocio"
+  },
+  "tab_all": "Todos",
+  "agent_cap": "Comprueba que la opción agéntica está activada.",
+  "agent_link": "Ver la documentación",
+  "app_title": "Elige un prompt y empieza",
+  "app_sub": "Cada uno se abre en Dynatrace Assist con la pregunta ya escrita y ejecutada.",
+  "req_head": "Antes de lanzar un prompt, comprueba esto",
+  "f_unof": "Esta página es una iniciativa personal del equipo de Dynatrace Iberia. Su uso es bajo tu propia responsabilidad y no está soportado.",
+  "f1_t": "Iniciativa personal",
+  "f1_p": "Esta página es una iniciativa personal del equipo de Dynatrace Iberia para facilitar el uso de Assist. No es un producto de Dynatrace ni cuenta con soporte oficial.",
+  "f2_t": "Verifica las respuestas",
+  "f2_p": "Assist es un sistema de IA y puede equivocarse o no tener datos suficientes. Contrasta las respuestas antes de actuar o compartirlas.",
+  "f3_t": "Datos y permisos",
+  "f3_p": "Los prompts se ejecutan en tu tenant con tus permisos y son de solo lectura. Algunas respuestas pueden mostrar información sensible (por ejemplo, credenciales en logs o recursos expuestos): revísalas antes de compartir pantallas.",
+  "f4_t": "Coste y privacidad",
+  "f4_p": "Cada ejecución puede consumir consultas DQL y unidades de IA de tu suscripción, con un coste mínimo. Esta página no envía datos: el ID de tenant solo se guarda en tu navegador.",
+  "f_docs": "Documentación:",
+  "f_l1": "IA generativa y agéntica en Dynatrace",
+  "f_l2": "Documentación de Dynatrace",
+  "f_tm": "Dynatrace es una marca de Dynatrace, Inc. Se usa aquí solo con fines de referencia. Se ofrece «tal cual», sin garantías de ningún tipo.",
+  "pdf_btn": "Descargar PDF con mis enlaces",
+  "pdf_btn_short": "Descargar PDF",
+  "company_label": "Nombre de tu empresa (opcional)",
+  "company_ph": "Mi empresa",
+  "pdf_tip": "En el diálogo elige «Guardar como PDF» y activa «Gráficos de fondo».",
+  "pd_cover_hint": "Cada botón «Abrir en Dynatrace» de este documento abre Assist en tu entorno con la pregunta ya escrita y ejecutada.",
+  "pd_how_lead": "Haz click en el botón de cualquier prompt: se abre Dynatrace Assist en tu tenant. Si te pide iniciar sesión, hazlo y vuelve a pulsar.",
+  "pd_toc": "Prompts por área",
+  "pd_go": "Abrir en Dynatrace",
+  "pd_label": "Enlaces preparados para",
+  "pd_s1t": "Enlaces personalizados",
+  "pd_s1d": "Tus enlaces ya están preparados para este tenant{c}.",
+  "pd_s1c": " y personalizados para {n}",
+  "pd_page": "Página",
+  "pd_of": "de"
+ },
+ "en": {
+  "lang": "Language",
+  "kicker": "Christmas 2026",
+  "areas_nav": "↑ Areas",
+  "hero_title": "Don't let an outage ruin your Christmas",
+  "hero_sub": "Dynatrace Assist is the teammate who stays on call so you don't have to. One click opens it with the right question already asked.",
+  "tenant_label": "Your Tenant ID",
+  "tenant_ph": "abc12345",
+  "tenant_hint": "It's the first part of your URL: abc12345.apps.dynatrace.com. Pasting the full URL works too.",
+  "tenant_ok": "Links will open on",
+  "tenant_bad": "I don't recognise that Tenant ID. Try the format abc12345.",
+  "tenant_first": "Enter your Tenant ID first",
+  "cta_start": "See the Christmas prompts",
+  "cta_how": "How it works",
+  "bubble": "What could go wrong over the holidays, and how do we avoid it?",
+  "story_kicker": "A calm Christmas",
+  "story_title": "The best on-call night is the one you barely notice",
+  "story_intro": "It happens every year: the table is set, the family is laughing… and then the phone buzzes. This year your dinner won't be ruined: Dynatrace Assist will help you keep your environment failure-proof while you spend time with your family.",
+  "acts": [
+   {
+    "when": "Before the break",
+    "title": "Prepare",
+    "text": "Ask Assist what is still open, which alerts are pure noise and what could cause trouble over the holidays. Fix the few things that matter and silence the rest."
+   },
+   {
+    "when": "Christmas Eve",
+    "title": "Celebrate",
+    "text": "Dynatrace keeps watching and Dynatrace Intelligence groups the symptoms into a single problem with its root cause, and your reduced on-call rota only hears about what is real."
+   },
+   {
+    "when": "When you are back",
+    "title": "Catch up",
+    "text": "Open Assist with one prompt and get the story of what happened while you were away: problems, causes and what to check first. With a coffee, not in a rush."
+   }
+  ],
+  "story_close": "Assist doesn't replace your team: it reads thousands of signals, queries your data for you and answers in plain language, so your time goes to the people who matter.",
+  "how_title": "How to use it",
+  "steps": [
+   {
+    "t": "Enter your Tenant ID",
+    "d": "Links are personalised in your browser, nothing is sent anywhere."
+   },
+   {
+    "t": "Pick a prompt",
+    "d": "Start with the Christmas ones, then continue with your area: SRE, development, platform, security…"
+   },
+   {
+    "t": "Assist opens and gets to work",
+    "d": "It launches with the question already written and running. If it asks you to sign in, do so and click again."
+   },
+   {
+    "t": "Keep the conversation going",
+    "d": "Keep asking Assist until you have validated and improved your environment: ask for more detail, check what you fix and repeat."
+   }
+  ],
+  "req_title": "Before you start",
+  "req_sub": "Make sure you get the most out of Assist.",
+  "agent_title": "Turn on agentic mode",
+  "agent_text": "Assist must be in agentic mode so it can run queries, chain steps and verify its own results. Switch it on in the Assist chat before launching a prompt.",
+  "reqs": [
+   {
+    "t": "Dynatrace Assist available",
+    "d": "Open it from the Dynatrace launcher. If you can't see it, ask your tenant admin."
+   },
+   {
+    "t": "Read permissions",
+    "d": "Your user must be able to read Grail data (problems, logs, spans, metrics, events) and, for the security prompts, security data."
+   },
+   {
+    "t": "The right data sources",
+    "d": "Each prompt shows what it needs (traces, logs, Kubernetes, RUM…). If something isn't enabled, Assist tells you clearly and doesn't invent an answer."
+   },
+   {
+    "t": "Read-only, minimal cost",
+    "d": "Prompts only read data. They may consume DQL queries and AI units from your subscription, but the cost should be minimal: the prompts are optimized to query only what is needed."
+   },
+   {
+    "t": "Your tenant stays yours",
+    "d": "The Tenant ID is only used in your browser to build the links. It is never sent to or stored on a server."
+   }
+  ],
+  "xmas_kicker": "Start here",
+  "xmas_title": "Prepare your environment before Christmas",
+  "xmas_desc": "Five questions to leave things in order before you go: what is still open, what is noise, what got worse, what will fill up and which SLOs to protect.",
+  "areas_title": "Now, by area",
+  "areas_sub": "The same prompts, organised by who you are and what worries you.",
+  "area_desc": {
+   "sre": "What is broken, what keeps repeating and what is noise.",
+   "dev": "Services, endpoints and deployments that fail or slow down.",
+   "tl": "Follow an error from the trace to its log.",
+   "platform": "Workloads, nodes and monitoring coverage.",
+   "infra": "Hosts, processes, disks and network.",
+   "cloud": "Cloud resources with errors, at their limit or unused.",
+   "db": "Statements, errors and health of your databases.",
+   "sec": "Vulnerabilities, attacks and exposure.",
+   "dx": "The experience your users really get.",
+   "biz": "What matters, without jargon, for management and business."
+  },
+  "area_title": {
+   "xmas": "Prepare your environment before Christmas",
+   "sre": "Operations & reliability (SRE)",
+   "dev": "Development & services",
+   "tl": "Traces & logs",
+   "platform": "Kubernetes & platform",
+   "infra": "Hosts & infrastructure",
+   "cloud": "Cloud",
+   "db": "Databases",
+   "sec": "Security",
+   "dx": "Digital experience",
+   "biz": "Business & leadership"
+  },
+  "open": "Open in Dynatrace",
+  "copy": "Copy prompt",
+  "copied": "Copied",
+  "show": "Show prompt",
+  "hide": "Hide prompt",
+  "sensitive": "May surface sensitive data",
+  "needs": "Needs",
+  "prompts_count": "prompts",
+  "footer_note": "Dynatrace Assist is an AI system. Verify before acting on important information.",
+  "footer_cost": "Prompts are read-only. They may consume DQL queries and AI units from your subscription, at a minimal cost since they are optimized.",
+  "tags": {
+   "problems": "Problems",
+   "traces": "Traces",
+   "logs": "Logs",
+   "k8s": "Kubernetes",
+   "hosts": "Hosts / OneAgent",
+   "rum": "RUM",
+   "synth": "Synthetic",
+   "vuln": "Vulnerability Analytics",
+   "rap": "Application Protection",
+   "cloud": "Cloud (AWS / Azure / GCP)",
+   "dbm": "DB spans",
+   "slo": "SLOs",
+   "net": "Network devices",
+   "deploy": "Deployment events",
+   "svc": "Service metrics"
+  },
+  "search_ph": "Search: disk, Kubernetes, errors…",
+  "filter_btn": "Filter by my data",
+  "filter_title": "Show only prompts that work with the data I have:",
+  "clear": "Clear",
+  "no_results": "No prompt matches. Try other words or clear the filters.",
+  "results_title": "Results",
+  "read_story": "Read the full story",
+  "before_start": "Before you start: steps and requirements",
+  "open_short": "Open",
+  "acts_short": [
+   "Check what is still open and what is noise.",
+   "Dynatrace Intelligence groups symptoms; your on-call hears only what's real.",
+   "One prompt tells you what happened while you were away."
+  ],
+  "tab_title": {
+   "xmas": "Christmas",
+   "sre": "SRE",
+   "dev": "Development",
+   "tl": "Traces & logs",
+   "platform": "Kubernetes",
+   "infra": "Infrastructure",
+   "cloud": "Cloud",
+   "db": "Databases",
+   "sec": "Security",
+   "dx": "Digital experience",
+   "biz": "Business"
+  },
+  "tab_all": "All",
+  "agent_cap": "Check that the agentic option is turned on.",
+  "agent_link": "Read the documentation",
+  "app_title": "Pick a prompt and get started",
+  "app_sub": "Each one opens in Dynatrace Assist with the question already written and running.",
+  "req_head": "Before you launch a prompt, check this",
+  "f_unof": "This page is a personal initiative from the Dynatrace Iberia team. Use it at your own responsibility; it is not supported.",
+  "f1_t": "Personal initiative",
+  "f1_p": "This page is a personal initiative from the Dynatrace Iberia team to make Assist easier to use. It is not a Dynatrace product and has no official support.",
+  "f2_t": "Verify the answers",
+  "f2_p": "Assist is an AI system and may be wrong or lack enough data. Cross-check answers before acting on or sharing them.",
+  "f3_t": "Data and permissions",
+  "f3_p": "Prompts run in your tenant with your permissions and are read-only. Some answers may show sensitive information (for example, credentials in logs or exposed resources): review them before sharing your screen.",
+  "f4_t": "Cost and privacy",
+  "f4_p": "Each run may consume DQL queries and AI units from your subscription, at a minimal cost. This page sends no data: the tenant ID is only stored in your browser.",
+  "f_docs": "Documentation:",
+  "f_l1": "Generative and agentic AI in Dynatrace",
+  "f_l2": "Dynatrace documentation",
+  "f_tm": "Dynatrace is a trademark of Dynatrace, Inc., used here for reference only. Provided “as is”, without warranties of any kind.",
+  "pdf_btn": "Download PDF with my links",
+  "pdf_btn_short": "Download PDF",
+  "company_label": "Your company name (optional)",
+  "company_ph": "My company",
+  "pdf_tip": "In the dialog choose “Save as PDF” and turn on “Background graphics”.",
+  "pd_cover_hint": "Every “Open in Dynatrace” button in this document opens Assist in your environment with the question already written and running.",
+  "pd_how_lead": "Click the button on any prompt: Dynatrace Assist opens in your tenant. If it asks you to sign in, do so and click again.",
+  "pd_toc": "Prompts by area",
+  "pd_go": "Open in Dynatrace",
+  "pd_label": "Links prepared for",
+  "pd_s1t": "Personalised links",
+  "pd_s1d": "Your links are already prepared for this tenant{c}.",
+  "pd_s1c": " and personalised for {n}",
+  "pd_page": "Page",
+  "pd_of": "of"
+ },
+ "pt": {
+  "lang": "Idioma",
+  "kicker": "Natal 2026",
+  "areas_nav": "↑ Áreas",
+  "hero_title": "Não deixes que uma falha estrague o teu Natal",
+  "hero_sub": "O Dynatrace Assist é o colega que fica de prevenção para que não tenhas de ser tu. Um clique abre-o com a pergunta certa já feita.",
+  "tenant_label": "O teu Tenant ID",
+  "tenant_ph": "abc12345",
+  "tenant_hint": "É a primeira parte do teu URL: abc12345.apps.dynatrace.com. Também podes colar o URL completo.",
+  "tenant_ok": "Os links vão abrir em",
+  "tenant_bad": "Não reconheço esse Tenant ID. Experimenta o formato abc12345.",
+  "tenant_first": "Escreve primeiro o teu Tenant ID",
+  "cta_start": "Ver os prompts de Natal",
+  "cta_how": "Como funciona",
+  "bubble": "O que pode falhar durante as festas e como evitamos?",
+  "story_kicker": "Um Natal tranquilo",
+  "story_title": "A melhor prevenção é a que quase não se nota",
+  "story_intro": "Todos os anos é igual: a mesa posta, a família a rir… e o telemóvel a vibrar. Este ano o teu jantar não vai ser estragado: o Dynatrace Assist vai ajudar-te a ter um ambiente à prova de falhas enquanto passas tempo em família.",
+  "acts": [
+   {
+    "when": "Antes das férias",
+    "title": "Prepara",
+    "text": "Pergunta ao Assist o que continua aberto, que alertas são puro ruído e o que pode dar problemas durante as festas. Resolve o pouco que importa e silencia o resto."
+   },
+   {
+    "when": "Consoada",
+    "title": "Celebra",
+    "text": "A Dynatrace continua a vigiar e a Dynatrace Intelligence agrupa os sintomas num único problema com a sua causa raiz e a tua escala reduzida só sabe do que é real."
+   },
+   {
+    "when": "Quando voltas",
+    "title": "Põe-te em dia",
+    "text": "Abre o Assist com um só prompt e recebe a história do que aconteceu enquanto estiveste fora: problemas, causas e o que verificar primeiro. Com um café, sem pressas."
+   }
+  ],
+  "story_close": "O Assist não substitui a tua equipa: lê milhares de sinais, consulta os teus dados por ti e responde em linguagem clara, para que o teu tempo seja para as pessoas que importam.",
+  "how_title": "Como se usa",
+  "steps": [
+   {
+    "t": "Escreve o teu Tenant ID",
+    "d": "Os links personalizam-se no teu browser, sem enviar nada para lado nenhum."
+   },
+   {
+    "t": "Escolhe um prompt",
+    "d": "Começa pelos de Natal e continua pela tua área: SRE, desenvolvimento, plataforma, segurança…"
+   },
+   {
+    "t": "O Assist abre e trabalha",
+    "d": "Arranca com a pergunta já escrita e a executar. Se pedir início de sessão, faz-o e volta a clicar."
+   },
+   {
+    "t": "Continua a conversa",
+    "d": "Continua a perguntar ao Assist até validares e melhorares o teu ambiente: pede mais detalhe, confirma o que corrigires e repete."
+   }
+  ],
+  "req_title": "Antes de começar",
+  "req_sub": "Garante que tiras o máximo partido do Assist.",
+  "agent_title": "Ativa o modo agêntico",
+  "agent_text": "O Assist deve estar em modo agêntico para executar consultas, encadear passos e verificar os próprios resultados. Ativa-o no chat do Assist antes de lançar um prompt.",
+  "reqs": [
+   {
+    "t": "Dynatrace Assist disponível",
+    "d": "Abre-o a partir do lançador da Dynatrace. Se não o vires, pede ao administrador do teu tenant."
+   },
+   {
+    "t": "Permissões de leitura",
+    "d": "O teu utilizador deve poder ler dados do Grail (problemas, logs, spans, métricas, eventos) e, nos prompts de segurança, os dados de segurança."
+   },
+   {
+    "t": "As fontes de dados certas",
+    "d": "Cada prompt indica o que precisa (traces, logs, Kubernetes, RUM…). Se algo não estiver ativo, o Assist di-lo com clareza e não inventa a resposta."
+   },
+   {
+    "t": "Só leitura, custo mínimo",
+    "d": "Os prompts só leem dados. Podem consumir consultas DQL e unidades de IA da tua subscrição, mas o custo deve ser mínimo: os prompts estão otimizados para consultar apenas o necessário."
+   },
+   {
+    "t": "O teu tenant continua a ser teu",
+    "d": "O Tenant ID só é usado no teu browser para construir os links. Nunca é enviado nem guardado num servidor."
+   }
+  ],
+  "xmas_kicker": "Começa aqui",
+  "xmas_title": "Prepara o teu ambiente antes do Natal",
+  "xmas_desc": "Cinco perguntas para deixar tudo em ordem antes de saíres: o que continua aberto, o que é ruído, o que piorou, o que vai encher e que SLOs proteger.",
+  "areas_title": "E agora, por área",
+  "areas_sub": "Os mesmos prompts, organizados por quem és e o que te preocupa.",
+  "area_desc": {
+   "sre": "O que está avariado, o que se repete e o que é ruído.",
+   "dev": "Serviços, endpoints e deployments que falham ou abrandam.",
+   "tl": "Segue um erro desde o trace até ao seu log.",
+   "platform": "Workloads, nós e cobertura de monitorização.",
+   "infra": "Hosts, processos, discos e rede.",
+   "cloud": "Recursos cloud com erros, no limite ou sem uso.",
+   "db": "Instruções, erros e saúde das bases de dados.",
+   "sec": "Vulnerabilidades, ataques e exposição.",
+   "dx": "A experiência que os teus utilizadores realmente têm.",
+   "biz": "O que importa, sem jargão, para direção e negócio."
+  },
+  "area_title": {
+   "xmas": "Prepara o teu ambiente antes do Natal",
+   "sre": "Operações e fiabilidade (SRE)",
+   "dev": "Desenvolvimento e serviços",
+   "tl": "Traces e logs",
+   "platform": "Kubernetes e plataforma",
+   "infra": "Hosts e infraestrutura",
+   "cloud": "Cloud",
+   "db": "Bases de dados",
+   "sec": "Segurança",
+   "dx": "Experiência digital",
+   "biz": "Negócio e direção"
+  },
+  "open": "Abrir na Dynatrace",
+  "copy": "Copiar prompt",
+  "copied": "Copiado",
+  "show": "Ver prompt",
+  "hide": "Ocultar prompt",
+  "sensitive": "Pode mostrar dados sensíveis",
+  "needs": "Precisa de",
+  "prompts_count": "prompts",
+  "footer_note": "O Dynatrace Assist é um sistema de IA. Verifica antes de agir sobre informação importante.",
+  "footer_cost": "Os prompts são só de leitura. Podem consumir consultas DQL e unidades de IA da tua subscrição, com um custo mínimo por estarem otimizados.",
+  "tags": {
+   "problems": "Problemas",
+   "traces": "Traces",
+   "logs": "Logs",
+   "k8s": "Kubernetes",
+   "hosts": "Hosts / OneAgent",
+   "rum": "RUM",
+   "synth": "Synthetic",
+   "vuln": "Vulnerability Analytics",
+   "rap": "Application Protection",
+   "cloud": "Cloud (AWS / Azure / GCP)",
+   "dbm": "Spans de BD",
+   "slo": "SLOs",
+   "net": "Dispositivos de rede",
+   "deploy": "Eventos de deployment",
+   "svc": "Métricas de serviço"
+  },
+  "search_ph": "Procurar: disco, Kubernetes, erros…",
+  "filter_btn": "Filtrar pelos meus dados",
+  "filter_title": "Mostrar só os prompts que funcionam com os dados que tenho:",
+  "clear": "Limpar",
+  "no_results": "Nenhum prompt corresponde. Experimenta outras palavras ou limpa os filtros.",
+  "results_title": "Resultados",
+  "read_story": "Ler a história completa",
+  "before_start": "Antes de começar: passos e requisitos",
+  "open_short": "Abrir",
+  "acts_short": [
+   "Vê o que continua aberto e o que é ruído.",
+   "A Dynatrace Intelligence agrupa sintomas; a tua escala só ouve o real.",
+   "Um prompt conta-te o que aconteceu enquanto estiveste fora."
+  ],
+  "tab_title": {
+   "xmas": "Natal",
+   "sre": "SRE",
+   "dev": "Desenvolvimento",
+   "tl": "Traces e logs",
+   "platform": "Kubernetes",
+   "infra": "Infraestrutura",
+   "cloud": "Cloud",
+   "db": "Bases de dados",
+   "sec": "Segurança",
+   "dx": "Experiência digital",
+   "biz": "Negócio"
+  },
+  "tab_all": "Todos",
+  "agent_cap": "Verifica que a opção agêntica está ativada.",
+  "agent_link": "Ver a documentação",
+  "app_title": "Escolhe um prompt e começa",
+  "app_sub": "Cada um abre no Dynatrace Assist com a pergunta já escrita e a executar.",
+  "req_head": "Antes de lançar um prompt, confirma isto",
+  "f_unof": "Esta página é uma iniciativa pessoal da equipa da Dynatrace Iberia. Usa-a por tua conta e risco; não tem suporte.",
+  "f1_t": "Iniciativa pessoal",
+  "f1_p": "Esta página é uma iniciativa pessoal da equipa da Dynatrace Iberia para facilitar o uso do Assist. Não é um produto da Dynatrace nem tem suporte oficial.",
+  "f2_t": "Verifica as respostas",
+  "f2_p": "O Assist é um sistema de IA e pode errar ou não ter dados suficientes. Confirma as respostas antes de agir ou partilhar.",
+  "f3_t": "Dados e permissões",
+  "f3_p": "Os prompts correm no teu tenant com as tuas permissões e são só de leitura. Algumas respostas podem mostrar informação sensível (por exemplo, credenciais em logs ou recursos expostos): revê-as antes de partilhar o ecrã.",
+  "f4_t": "Custo e privacidade",
+  "f4_p": "Cada execução pode consumir consultas DQL e unidades de IA da tua subscrição, com um custo mínimo. Esta página não envia dados: o ID do tenant só fica guardado no teu navegador.",
+  "f_docs": "Documentação:",
+  "f_l1": "IA generativa e agêntica na Dynatrace",
+  "f_l2": "Documentação da Dynatrace",
+  "f_tm": "Dynatrace é uma marca da Dynatrace, Inc., usada aqui apenas como referência. Fornecido «como está», sem garantias de qualquer tipo.",
+  "pdf_btn": "Descarregar PDF com os meus links",
+  "pdf_btn_short": "Descarregar PDF",
+  "company_label": "Nome da tua empresa (opcional)",
+  "company_ph": "A minha empresa",
+  "pdf_tip": "No diálogo escolhe «Guardar como PDF» e ativa «Gráficos de fundo».",
+  "pd_cover_hint": "Cada botão «Abrir no Dynatrace» deste documento abre o Assist no teu ambiente com a pergunta já escrita e a executar.",
+  "pd_how_lead": "Clica no botão de qualquer prompt: o Dynatrace Assist abre no teu tenant. Se pedir início de sessão, faz-o e volta a clicar.",
+  "pd_toc": "Prompts por área",
+  "pd_go": "Abrir no Dynatrace",
+  "pd_label": "Links preparados para",
+  "pd_s1t": "Links personalizados",
+  "pd_s1d": "Os teus links já estão preparados para este tenant{c}.",
+  "pd_s1c": " e personalizados para {n}",
+  "pd_page": "Página",
+  "pd_of": "de"
+ }
+}

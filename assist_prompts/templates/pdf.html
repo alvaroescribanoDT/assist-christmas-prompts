@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<style>
+__FONTS__
+:root{
+  --navy:#1A2440; --navy-2:#222E4F; --white:#fff; --muted:#6F747F; --subtle:#B0B5BD;
+  --teal:#49C2B3; --sky:#3BACF0; --blue:#1966FF; --purple:#5E28E5; --magenta:#8D1CDC; --pink:#C93FDB;
+  --spectrum:linear-gradient(90deg,#49C2B3,#3BACF0,#1966FF,#5E28E5,#8D1CDC,#C93FDB);
+  --card:#222C4B; --card-b:#34406A;
+  --font:'DTFlow','DM Sans',Arial,Helvetica,sans-serif;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--navy);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:var(--font);font-weight:300;font-size:9.6pt;line-height:1.5;color:var(--subtle);background:var(--navy)}
+h1,h2,h3,h4{font-weight:500;color:var(--white);line-height:1.2}
+a{color:inherit;text-decoration:none}
+b,strong{font-weight:600;color:var(--white)}
+.logo{height:22px;width:auto;display:block}
+.pad{padding:0 16mm}
+
+/* márgenes superior/inferior: cabecera y pie de tabla que se repiten en cada página (el margen de @page sale blanco) */
+table.flow{width:100%;border-collapse:collapse}
+table.flow td{padding:0}
+table.flow thead{display:table-header-group}
+table.flow tfoot{display:table-footer-group}
+.sp-t{height:22mm}
+.sp-b{height:24mm}
+
+/* ---------- PORTADA ---------- */
+.cover{height:297mm;position:relative;overflow:hidden;padding:18mm 16mm 0;page-break-after:always;
+  background:
+   radial-gradient(520px 420px at 95% 8%,rgba(25,102,255,.38),transparent 62%),
+   radial-gradient(460px 420px at -5% 45%,rgba(94,40,229,.30),transparent 62%),
+   radial-gradient(520px 420px at 100% 85%,rgba(73,194,179,.20),transparent 62%),
+   linear-gradient(180deg,#1A2440,#151D36)}
+.cover .kick{margin-top:30mm;font-size:9pt;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.cover h1{font-size:40pt;margin:34mm 0 14px;max-width:120mm;line-height:1.08}
+.cover .sub{font-size:12pt;max-width:112mm;color:#C9CDD5}
+.cover .tree{position:absolute;right:-6mm;bottom:48mm;width:112mm;opacity:.95}
+.cover .tree svg{width:100%;height:auto;display:block}
+.tenantbox{position:absolute;left:16mm;right:16mm;bottom:22mm;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+.tenantbox::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:14px 14px 0 0;background:var(--spectrum)}
+.tenantbox small{display:block;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--subtle);margin-bottom:3px}
+.tenantbox .host{font-size:14pt;color:var(--white);font-weight:500;word-break:break-all}
+.tenantbox p{margin-top:6px;font-size:9pt}
+
+/* ---------- CÓMO SE USA ---------- */
+.sec-title{font-size:20pt;margin:0 0 4mm}
+.lead{margin-bottom:5mm}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:7mm}
+.step{background:var(--card);border:1px solid var(--card-b);border-radius:10px;padding:10px 11px;break-inside:avoid}
+.step i{font-style:normal;font-weight:300;font-size:20pt;line-height:1;display:block;margin-bottom:5px;color:var(--teal)}
+.step h4{font-size:9.6pt;margin-bottom:3px}
+.step p{font-size:8.4pt;line-height:1.4}
+.agent{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;border:1.5px solid var(--teal);background:rgba(73,194,179,.10);margin-bottom:5mm;break-inside:avoid}
+.agent img{width:34px;height:34px;border-radius:9px;flex:none}
+.agent h4{font-size:10.5pt;margin-bottom:2px}
+.agent p{font-size:8.8pt}
+.agent a{color:var(--sky);text-decoration:underline}
+.reqs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:7mm}
+.req{background:var(--card);border:1px solid var(--card-b);border-radius:10px;padding:9px 12px;break-inside:avoid}
+.req h4{font-size:9.4pt;margin-bottom:2px}
+.req p{font-size:8.3pt;line-height:1.4}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.toc a{display:flex;gap:8px;align-items:center;padding:7px 10px;border-radius:9px;background:var(--card);border:1px solid var(--card-b);color:var(--white);font-weight:500;font-size:9pt}
+.toc a svg{flex:none}
+.toc a span{margin-left:auto;color:var(--subtle);font-weight:300;font-size:8pt}
+.pb{page-break-before:always}
+
+/* ---------- ÁREAS Y PROMPTS ---------- */
+.area{margin-top:6mm;break-inside:avoid}
+.area:first-child{margin-top:0}
+.area-h{display:flex;gap:10px;align-items:center;margin-bottom:2px;break-after:avoid}
+.area-h .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,rgba(73,194,179,.35),rgba(94,40,229,.35));border:1px solid var(--card-b)}
+.area-h h2{font-size:15pt}
+.area .desc{margin:2px 0 2mm 40px;font-size:9pt;break-after:avoid}
+.area.xmas h2{font-size:17pt}
+.bar{height:2px;background:var(--spectrum);border-radius:2px;margin:2mm 0 3mm;break-after:avoid}
+.card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--card-b);border-radius:10px;padding:6px 8px 6px 12px;margin-bottom:5px;break-inside:avoid}
+.card h3{flex:1;font-size:9.2pt;line-height:1.3;margin:0}
+.card h3 a{color:var(--white)}
+.go{flex:none;display:inline-block;padding:4px 12px;white-space:nowrap;border-radius:999px;background:linear-gradient(90deg,#1966FF,#5E28E5);color:#fff;font-weight:600;font-size:8.6pt;letter-spacing:.01em}
+.go::after{content:" \2197"}
+.hint{font-size:7.8pt;color:var(--muted);margin-left:8px}
+
+/* ---------- AVISOS ---------- */
+.disc{margin-top:10mm;padding-top:6mm;border-top:1px solid var(--card-b);break-inside:avoid}
+.disc .unof{color:var(--white);font-weight:500;margin:3mm 0 4mm;font-size:9.6pt}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.dgrid h4{font-size:9pt;margin-bottom:2px}
+.dgrid p{font-size:8pt;line-height:1.45}
+.dl{margin-top:4mm;font-size:8.6pt}
+.dl a{color:var(--sky);text-decoration:underline;margin-left:10px}
+.tm{margin-top:3mm;font-size:7.4pt;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  __LOGO__
+  <h1>__HERO_TITLE__</h1>
+  <p class="sub">__HERO_SUB__</p>
+  <div class="tree">__TREE__</div>
+  <div class="tenantbox">
+    <small>__TENANT_LABEL__</small>
+    <div class="host">__HOST__</div>
+    <p>__COVER_HINT__</p>
+  </div>
+</section>
+
+<table class="flow"><thead><tr><td><div class="sp-t"></div></td></tr></thead><tfoot><tr><td><div class="sp-b"></div></td></tr></tfoot><tbody><tr><td>
+<div class="pad">
+  <h2 class="sec-title">__HOW_TITLE__</h2>
+  <p class="lead">__HOW_LEAD__</p>
+  <div class="steps">__STEPS__</div>
+
+  <h2 class="sec-title">__REQ_TITLE__</h2>
+  <div class="agent"><img src="__IMG_ICON__" alt=""><div><h4>__AGENT_TITLE__</h4><p>__AGENT_TEXT__ <a href="__AGENT_URL__">__AGENT_LINK__</a></p></div></div>
+  <div class="reqs">__REQS__</div>
+
+  <h2 class="sec-title">__TOC_TITLE__</h2>
+  <div class="toc">__TOC__</div>
+</div>
+
+<div class="pad pb">
+  __AREAS__
+  <div class="disc">
+    __LOGO__
+    <p class="unof">__F_UNOF__</p>
+    <div class="dgrid">__DISC__</div>
+    <p class="dl">__F_DOCS__ __DOC_LINKS__</p>
+    <p class="tm">__F_TM__</p>
+  </div>
+</div>
+</td></tr></tbody></table>
+</body>
+</html>
