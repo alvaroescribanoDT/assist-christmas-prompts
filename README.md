@@ -39,6 +39,14 @@ The JSON is `{"prompt":"…","execute":true}` encoded like `encodeURIComponent`.
 **only in the browser** (or on your machine, for the PDF); it is never sent to any server.
 More details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Examples
+
+- [`examples/Assist_Christmas_MiEmpresa_abc12345.pdf`](examples/Assist_Christmas_MiEmpresa_abc12345.pdf): a sample
+  PDF generated for the fictitious tenant `abc12345` and the company “Mi empresa”. Its buttons point to a tenant
+  that does not exist; use it to see the layout, not to test the links.
+- The already-built page (`index.html`) and sample PDFs in the three languages are attached to the
+  [releases](../../releases) so they do not bloat the repository history.
+
 ## Getting started
 
 Requirements: Python 3.9+. To generate PDFs from the command line: `pip install -r requirements.txt` and

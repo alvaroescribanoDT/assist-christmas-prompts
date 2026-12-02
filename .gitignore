@@ -1,12 +1,13 @@
-# Salidas generadas (la página incrusta la fuente de marca)
+# Generated output (the page embeds the brand typeface); the sample PDF in examples/ is the exception
 dist/
 *.pdf
+!examples/*.pdf
 
-# Listas de clientes: no se publican
+# Customer lists are never published
 tenants.txt
 !tenants.example.txt
 
-# Python y sistema
+# Python and system
 __pycache__/
 *.pyc
 .venv/
