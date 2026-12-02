@@ -21,6 +21,8 @@ from the page via “Download PDF”). Run `python -m assist_prompts --help`.
 
 ![Cómo se usa y requisitos](docs/img/pagina-medio.png)
 
+![Lista de prompts con buscador y botón Descargar PDF](docs/img/pagina-prompts.png)
+
 ## Qué incluye
 
 | Pieza | Qué hace |
