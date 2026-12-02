@@ -23,6 +23,8 @@ from the page via “Download PDF”). Run `python -m assist_prompts --help`.
 
 ![Lista de prompts con buscador y botón Descargar PDF](docs/img/pagina-prompts.png)
 
+Más capturas, también del PDF, en la [guía de uso](docs/USAGE.md).
+
 ## Qué incluye
 
 | Pieza | Qué hace |
@@ -101,6 +103,7 @@ son idénticos a los de Python para los 44 prompts en los tres idiomas (se omite
 
 ## Documentación
 
+- [docs/USAGE.md](docs/USAGE.md): guía de uso paso a paso, con capturas de la página y del PDF.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): cómo está construido y por qué.
 - [docs/CATALOG.md](docs/CATALOG.md): cómo añadir o editar prompts, áreas y textos.
 - [docs/PROMPT_DESIGN.md](docs/PROMPT_DESIGN.md): reglas de diseño de los prompts y lo que se aprendió al probarlos.
@@ -119,4 +122,6 @@ son idénticos a los de Python para los 44 prompts en los tres idiomas (se omite
 
 ## Licencia
 
-Pendiente de definir. Mientras tanto, todos los derechos reservados: uso interno de Dynatrace.
+Todos los derechos reservados, **solo para uso interno de Dynatrace** (ver [LICENSE](LICENSE)). El repositorio
+incluye la fuente DTFlow, el logo y capturas de productos de Dynatrace, por lo que no debe publicarse fuera de la compañía.
+El texto de la licencia es un borrador del equipo, pendiente de revisión por Legal.

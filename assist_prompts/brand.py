@@ -44,6 +44,20 @@ def fonts_css():
     return "\n".join(rules)
 
 
+def favicon_links():
+    """Etiquetas ``<link rel="icon">`` con el símbolo de Dynatrace (SVG y PNG de reserva) en base64.
+
+    Devuelve una cadena vacía si faltan los archivos de ``images/``.
+    """
+    d = assets_dir() / "images"
+    svg, png = d / "dt-favicon.svg", d / "dt-favicon-64.png"
+    if not (svg.exists() and png.exists()):
+        print("aviso: faltan los iconos de la pestaña en %s" % d, file=sys.stderr)
+        return ""
+    return ('<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,%s">\n'
+            '<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,%s">' % (_b64(svg), _b64(png)))
+
+
 def logo_svg():
     """Logo blanco horizontal en SVG en línea, con clase ``logo`` (texto si no hay recursos)."""
     f = assets_dir() / "images/dt-logo-white-horizontal.svg"

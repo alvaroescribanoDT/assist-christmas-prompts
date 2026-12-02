@@ -47,6 +47,7 @@ def build(out_path):
         "icons": d["icons"],
     }
     html = (PKG / "templates/site.html").read_text(encoding="utf-8")
+    html = html.replace("__FAVICON__", brand.favicon_links())
     html = html.replace("__FONTS__", brand.fonts_css()).replace("__LOGO__", brand.logo_svg())
     html = html.replace("__IMG_MENU__", _data_uri(PKG / "assets/assist-menu.png"))
     html = html.replace("__IMG_ICON__", _data_uri(PKG / "assets/assist-icon-160.png"))
