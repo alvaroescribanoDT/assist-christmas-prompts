@@ -15,6 +15,12 @@ cliente deje su entorno en orden antes de irse de vacaciones y, de paso, descubr
 landing page that turns a tenant ID into one-click deep links, and a PDF generator (also available
 from the page via “Download PDF”). Run `python -m assist_prompts --help`.
 
+## Vista previa
+
+![Parte superior de la página: titular y tarjeta del Tenant ID](docs/img/pagina-arriba.png)
+
+![Cómo se usa y requisitos](docs/img/pagina-medio.png)
+
 ## Qué incluye
 
 | Pieza | Qué hace |
